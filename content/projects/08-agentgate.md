@@ -1,7 +1,7 @@
 ---
 num: 08
 slug: agentgate
-title: AgentGate — AI Agent Safety Guardrails
+title: AgentGate: AI Agent Safety Guardrails
 short_title: AgentGate
 meta: AI Safety Engineering, Basic Computing Community, 2026
 index_meta: AI Safety Engineering, BCC Filkom, 2026
