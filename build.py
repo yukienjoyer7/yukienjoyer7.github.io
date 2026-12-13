@@ -241,6 +241,7 @@ def build_post_html(post, prev_post, next_post):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)} / Dionisius Seraf Saputra</title>
   <meta name="description" content="{html.escape(desc, quote=True)}">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   {FONTS_LINK}
   <link rel="stylesheet" href="../../style.css">
   <script src="../../theme.js"></script>
@@ -332,6 +333,7 @@ def build_index_html(posts):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects / Dionisius Seraf Saputra</title>
   <meta name="description" content="Selected research and engineering write-ups by Dionisius Seraf Saputra.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   {FONTS_LINK}
   <link rel="stylesheet" href="style.css">
   <script src="theme.js"></script>
