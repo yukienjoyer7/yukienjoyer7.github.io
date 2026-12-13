@@ -9,7 +9,7 @@ import time
 
 HOST = "127.0.0.1"
 PORT = 8000
-WATCH_EXTS = {".html", ".css", ".js"}
+WATCH_EXTS = {".html", ".css", ".js", ".md"}
 
 RELOAD_SNIPPET = b"""
 <script>
@@ -48,6 +48,16 @@ class Watcher:
             time.sleep(0.3)
             now = self._scan()
             if now != self._mtimes:
+                changed_paths = [
+                    p for p in set(now) | set(self._mtimes) if now.get(p) != self._mtimes.get(p)
+                ]
+                if any(p.endswith(".md") for p in changed_paths):
+                    try:
+                        import build
+                        build.build_all()
+                        now = self._scan()
+                    except Exception as exc:
+                        print(f"[build.py error] {exc}", flush=True)
                 self._mtimes = now
                 with self.cond:
                     self.version += 1

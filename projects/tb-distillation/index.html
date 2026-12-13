@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cross-Modal Distillation for Drug-Resistant TB — Dionisius Seraf Saputra</title>
+  <meta name="description" content="Testing whether a chest X-ray model can learn genomic drug-resistance signals across 6,758 patients.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="../../index.html">index</a></li>
+          <li><a href="../../cv.html">cv</a></li>
+          <li><a href="../../projects.html" aria-current="page">projects</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="back-link"><a href="../../projects.html">&larr; back to projects</a></p>
+      <p class="scene-label">03 / Biomedical ML, GEMASTIK XIX Data Mining Finalist</p>
+      <h1>Cross-Modal Distillation for Drug-Resistant TB</h1>
+      <p class="project-q">Can a chest X-ray model learn what genomics knows about drug resistance, for clinics without sequencing?</p>
+      <div class="actions">
+        <a href="https://github.com/NafisNaufal/data-mining-gemastik-2026" target="_blank" rel="noopener">[github repo ↗]</a>
+      </div>
+
+      <ul class="stack-list">
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/python/9c3b7a" alt="" width="13" height="13">Python</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/pytorch/9c3b7a" alt="" width="13" height="13">PyTorch</li>
+        <li>RAD-DINO</li>
+      </ul>
+      <figure class="post-figure">
+        <img src="../../assets/projects/tb-distillation.jpg" alt="Cross-Modal Distillation for Drug-Resistant TB paper preview">
+      </figure>
+
+      <div class="post-body">
+<p><strong>Role:</strong> First author (with Nafis Naufal Rahman, Ahmad Dzaki Hakim Fudhlurohman, and Rizal Setya Perdana, Universitas Brawijaya). I co-designed the teacher-student experiments, patient-grouped splits, 15-seed comparisons, and unimodal-teacher controls, and co-authored the 133-genome Indonesian lineage analysis.</p>
+
+<h2>I. Problem: Triage Without Genomics</h2>
+
+<p>Indonesia carries the second-highest tuberculosis burden globally. Confirming rifampicin resistance (the main marker of MDR-TB) requires molecular testing with <strong>GeneXpert MTB/RIF</strong>, but primary clinics (puskesmas) often have limited GeneXpert capacity and cannot test every presumptive patient.</p>
+
+<p>Recent multimodal models combine chest X-rays with whole-genome sequencing (WGS) to reach high accuracy, yet requiring genomics at inference time is unrealistic in primary clinics that only have an X-ray machine. We asked a direct question: <strong>can privileged genomic and clinical information be distilled into an X-ray-only student during training, and when does cross-modal distillation actually work?</strong></p>
+
+<h2>II. Experimental Design</h2>
+
+<div class="pipeline">X-ray + genomics + clinical notes -&gt; multimodal teacher -&gt; knowledge distillation -&gt; X-ray-only RAD-DINO student -&gt; conformal triage</div>
+
+<ul>
+<li><strong>Cohort &amp; splits:</strong> <strong>6,758 paired patients</strong> from TB Portals with strict patient-grouped splits and <strong>15-seed</strong> comparisons.</li>
+<li><strong>Honest controls:</strong> Alongside a full multimodal teacher (X-ray + genomics + clinical notes), we trained an <strong>image-only teacher</strong> control to separate true cross-modal transfer from generic self-distillation ("dark knowledge") gains.</li>
+<li><strong>Lineage stratification &amp; Indonesian genomes:</strong> We stratified predictions by <em>Mycobacterium tuberculosis</em> lineage and independently called **133 real Indonesian <em>M. tuberculosis</em> genomes** from NCBI SRA to empirically measure geographic representation gaps.</li>
+<li><strong>Clinical utility:</strong> Evaluated cost-sensitive triage under constrained GeneXpert capacity with <strong>conformal prediction</strong> for calibrated uncertainty, and explored compact MobileNetV3 students as future tablet candidates.</li>
+</ul>
+
+<h2>III. Results: What Worked, and What Didn't</h2>
+
+<p>The X-ray-only RAD-DINO student reached <strong>0.786 AUROC</strong> for rifampicin resistance triage (<strong>1.72x</strong> more resistant cases caught than random prioritization under constrained testing), compared against a <strong>0.998 AUROC</strong> multimodal teacher.</p>
+
+<p>Crucially, our unimodal-teacher control caught a subtle trap:</p>
+
+<table><thead><tr><th>Distilled student</th><th>AUROC</th><th>p-value</th></tr></thead><tbody><tr><td>Rifampicin, full multimodal teacher</td><td>0.771</td><td>0.35</td></tr><tr><td>Treatment outcome, full multimodal teacher</td><td>0.721</td><td>0.008</td></tr><tr><td>Treatment outcome, image-only teacher</td><td>0.726</td><td>0.004</td></tr></tbody></table>
+
+<ul>
+<li><strong>No cross-modal transfer for rifampicin:</strong> Full-teacher distillation did not significantly outperform the image-only baseline (<strong>p = 0.35</strong>).</li>
+<li><strong>Same-modality dark knowledge for outcome:</strong> The small but significant gain on treatment outcome (+1.3 AUROC points, p &lt; 0.01) also appeared under the <strong>image-only teacher</strong> (0.726 vs 0.721, p = 0.27 between teachers). The privileged clinical signal boosted the teacher (0.761 -&gt; 0.816) but did not cross the radiographic information ceiling into the student.</li>
+<li><strong>Severe Indonesian lineage gap:</strong> Lineage-stratified analysis revealed prevalence confounding (L2 55.3% vs L4 24.5%). In our 133 Indonesian genomes, <strong>L1/EAI accounted for 30.1%</strong> of local strains versus just <strong>0.08%</strong> in TB Portals, and L1 resistance was rare (2.5%), showing why global TB models cannot be deployed locally without Indonesian paired X-ray cohorts.</li>
+</ul>
+
+<h2>IV. Limitations</h2>
+
+<p>Resistance labels are genotypic rather than phenotypic, TB Portals is heavily skewed toward L2/L4 lineages, and Indonesian L1/EAI strains currently lack paired public chest X-rays.</p>
+      </div>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="../sign-blindness/">&larr; prev: Sign Blindness</a>
+        <a href="../brone-talk/">next: BRONE Talk &rarr;</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Dionisius Seraf Saputra</span>
+      <span>projects / tb-distillation</span>
+    </footer>
+  </div>
+</body>
+</html>

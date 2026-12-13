@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgentGate — AI Agent Safety Guardrails — Dionisius Seraf Saputra</title>
+  <meta name="description" content="Framework-agnostic Python guardrail runtime enforcing pre-execution policies, human approval, and audit trails.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="../../index.html">index</a></li>
+          <li><a href="../../cv.html">cv</a></li>
+          <li><a href="../../projects.html" aria-current="page">projects</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="back-link"><a href="../../projects.html">&larr; back to projects</a></p>
+      <p class="scene-label">08 / AI Safety Engineering, Basic Computing Community, 2026</p>
+      <h1>AgentGate — AI Agent Safety Guardrails</h1>
+      <p class="project-q">How do you let an autonomous LLM agent call real APIs and browsers without handing it unchecked execution?</p>
+      <div class="actions">
+        <a href="https://github.com/yukienjoyer7/agent-gate" target="_blank" rel="noopener">[github repo ↗]</a>
+      </div>
+
+      <ul class="stack-list">
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/python/9c3b7a" alt="" width="13" height="13">Python</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/fastapi/9c3b7a" alt="" width="13" height="13">FastAPI</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/postgresql/9c3b7a" alt="" width="13" height="13">PostgreSQL</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/ollama/9c3b7a" alt="" width="13" height="13">Ollama</li>
+      </ul>
+
+      <div class="post-body">
+<p><strong>Role:</strong> Co-developer (Basic Computing Community, FILKOM Universitas Brawijaya). Co-developed the Python guardrail runtime integrating pre-execution policy enforcement, human-in-the-loop approval flows, and structured audit logging.</p>
+
+<h2>I. Problem</h2>
+
+<p>Autonomous agents are increasingly wired into real side-effecting tools: reading local files, sending Telegram messages, creating calendar events, clicking buttons in a browser, or initiating Stripe checkouts. Relying on prompt instructions alone ("please don't do anything dangerous") provides no enforceable boundary, no human checkpoint for irreversible actions, and no verifiable audit trail after the fact.</p>
+
+<h2>II. Runtime Architecture</h2>
+
+<p>AgentGate sits between the LLM planner and every tool executor. The planner only <em>proposes</em> structured <code>ActionRequest</code> objects; AgentGate evaluates each request <strong>before</strong> execution and routes it to one of five explicit outcomes: <strong>execute</strong>, <strong>block</strong>, <strong>ask a human</strong>, <strong>ask the user for missing/sensitive input</strong>, or <strong>redact first</strong>.</p>
+
+<div class="pipeline">User prompt -&gt; LLM planner -&gt; ActionRequest -&gt; Guardrail -&gt; Decision router -&gt; API / Browser executor -&gt; ExecutionResult -&gt; AuditEvent -&gt; ActionTrace</div>
+
+<p>Every evaluated action — whether allowed, blocked, redacted, or approved by a human — produces an <code>AuditEvent</code> stitched into an end-to-end <code>ActionTrace</code>.</p>
+
+<h2>III. Two Deployment Modes</h2>
+
+<p>Both modes share the exact same planner, guardrail policy engine, connectors (Gmail, GitHub, Google Calendar, Telegram, Stripe), and approval semantics:</p>
+
+<table><thead><tr><th>Mode</th><th>Stack</th><th>Best for</th></tr></thead><tbody><tr><td><strong>Local CLI</strong> (<code>agentgate</code>)</td><td>Python 3.11+, LLM key, local Ollama detector</td><td>Guarded agent runs directly from a terminal with no database or server</td></tr><tr><td><strong>Server</strong></td><td>FastAPI, PostgreSQL, Ollama, Docker Compose</td><td>HTTP API, SSE streaming, OAuth, Stripe/Telegram webhooks, and browser demo</td></tr></tbody></table>
+
+<h2>IV. Engineering Focus</h2>
+
+<p>Rather than tying safety logic to a single agent framework, AgentGate treats policy evaluation and human-in-the-loop approval as a framework-agnostic runtime boundary — making risky tool calls inspectable, interruptible, and auditable by default.</p>
+      </div>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="../poisson-so/">&larr; prev: POISSON 2026</a>
+        <a href="../../projects.html">all projects &rarr;</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Dionisius Seraf Saputra</span>
+      <span>projects / agentgate</span>
+    </footer>
+  </div>
+</body>
+</html>

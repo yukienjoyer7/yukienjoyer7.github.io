@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gut Microbiome-Based Prediction of MASLD Across World Cohorts — Dionisius Seraf Saputra</title>
+  <meta name="description" content="Benchmarking 8 ML classifiers across 12 cohorts (980 samples, 7 countries) under strict leave-one-cohort-out validation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../../style.css">
+  <script src="../../theme.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="../../index.html">index</a></li>
+          <li><a href="../../cv.html">cv</a></li>
+          <li><a href="../../projects.html" aria-current="page">projects</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="back-link"><a href="../../projects.html">&larr; back to projects</a></p>
+      <p class="scene-label">06 / Computational Biology, iGEM Brawijaya 2026</p>
+      <h1>Gut Microbiome-Based Prediction of MASLD Across World Cohorts</h1>
+      <p class="project-q">How well do 16S rRNA gut microbiome ML classifiers actually generalize to unseen cohorts around the world?</p>
+      <div class="actions">
+        <a href="https://github.com/yukienjoyer7/masld-cohort-analysis-ml" target="_blank" rel="noopener">[github repo ↗]</a>
+      </div>
+
+      <ul class="stack-list">
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/python/9c3b7a" alt="" width="13" height="13">Python</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/pytorch/9c3b7a" alt="" width="13" height="13">PyTorch</li>
+        <li><img class="stack-icon" src="https://cdn.simpleicons.org/scikitlearn/9c3b7a" alt="" width="13" height="13">scikit-learn</li>
+        <li>QIIME 2 / DADA2</li>
+      </ul>
+      <figure class="post-figure">
+        <img src="../../assets/projects/masld-cohort.jpg" alt="Gut Microbiome-Based Prediction of MASLD research paper preview">
+      </figure>
+
+      <div class="post-body">
+<p><strong>Role:</strong> Second author (with Rizal Setya Perdana, Vincenzio Jocelino, Nafis Naufal Rahman, Rachmat Thirdi Maliki, and Syifa Mahdiyah Indrianto, Universitas Brawijaya).</p>
+
+<h2>I. Problem: Do Microbiome Biomarkers Travel?</h2>
+
+<p>Metabolic dysfunction-associated steatotic liver disease (<strong>MASLD</strong>, formerly NAFLD) is the most common chronic liver disease worldwide, projected to affect over half of adults by 2040. Early diagnosis matters because progression is reversible before cirrhosis, yet ultrasound misses mild steatosis and liver biopsy is invasive.</p>
+
+<p>16S rRNA gut microbiome profiling is frequently proposed as a non-invasive alternative. However, single-study ML classifiers often report high AUROCs under random cross-validation that collapse on external populations. We set out to measure how much real MASLD signal survives strict cross-cohort and cross-continent transfer.</p>
+
+<h2>II. Data &amp; Uniform Reprocessing</h2>
+
+<div class="pipeline">12 world cohorts (SRA / ENA) -&gt; identical QIIME 2 / DADA2 pipeline -&gt; common V4 genus table (n=980) -&gt; nested LOCO (8 classifiers) + meta-analysis</div>
+
+<ul>
+<li><strong>Global dataset:</strong> Screened NCBI SRA, ENA, Europe PMC, and Qiita under STORMS and TRIPOD+AI reporting guidelines, assembling <strong>12 public adult cohorts</strong> from <strong>7 countries across 4 continents</strong> (Thailand, China, Iran, Spain, Germany, the United States, and Egypt).</li>
+<li><strong>Strict QC &amp; confound removal:</strong> Excluded disease-control arms (IBD, viral hepatitis, alcoholic liver disease, CKD) and instrument-confounded runs (e.g., Ion PGM runs in the German cohort where 55/131 cases vs 1/19 controls used an older sequencer). After QC, <strong>980 samples</strong> remained (<strong>686 MASLD, 294 controls</strong>) harmonized to a common <strong>V4 genus-level</strong> table.</li>
+<li><strong>Validation design:</strong> Benchmarked <strong>8 classifiers</strong> (from elastic-net logistic regression to gradient boosting and neural networks) under <strong>nested leave-one-cohort-out (LOCO)</strong> and continent-level holdouts, keeping feature selection, scaling, and thresholding isolated from held-out cohorts, and compared directly against random and within-cohort CV.</li>
+</ul>
+
+<h2>III. Key Findings</h2>
+
+<p>A consistent MASLD-associated microbiome signal recurred across all twelve cohorts, <strong>but it was overwhelmed by between-cohort variation</strong>, and no ML algorithm meaningfully beat an untrained alpha-diversity baseline on unseen populations.</p>
+
+<table><thead><tr><th>Finding</th><th>Measured result</th></tr></thead><tbody><tr><td>Held-out cohort macro AUROC (8 classifiers)</td><td>0.569 to 0.611 (Friedman P = 0.26, no winner)</td></tr><tr><td>Untrained Shannon diversity index macro AUROC</td><td>0.611 (matches best ML classifier)</td></tr><tr><td>Variance in performance explained</td><td>83.2% held-out cohort vs. 1.6% algorithm</td></tr><tr><td>Random CV AUROC inflation</td><td>+0.12 to +0.14 in fixed pipelines</td></tr><tr><td>Beta-diversity variation explained (PERMANOVA)</td><td>0.5% diagnosis vs. 16–17% cohort</td></tr><tr><td>Alpha diversity across all 12 cohorts</td><td>Lower in MASLD (Hedges' g = -0.38, 95% CI -0.55 to -0.22, I² = 0%)</td></tr><tr><td>Consistently depleted genus (primary test)</td><td><em>Clostridia UCG-014</em> (g = -0.46, q = 0.011)</td></tr></tbody></table>
+
+<h2>IV. Takeaway</h2>
+
+<p>Microbiome-based MASLD classifiers are not ready for clinical screening and should always be benchmarked on held-out cohorts rather than random splits. Closing the generalization gap will require uniform clinical metadata and broader representation from underrepresented populations such as Indonesia.</p>
+      </div>
+
+      <nav class="post-nav" aria-label="Project navigation">
+        <a href="../nanobody-design/">&larr; prev: CATCHERs</a>
+        <a href="../poisson-so/">next: POISSON 2026 &rarr;</a>
+      </nav>
+    </main>
+
+    <footer>
+      <span>Dionisius Seraf Saputra</span>
+      <span>projects / masld-cohort</span>
+    </footer>
+  </div>
+</body>
+</html>

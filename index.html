@@ -22,16 +22,18 @@
         </ul>
       </nav>
       <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
         <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
       </div>
     </header>
 
     <main>
+      <p class="scene-label">Chapter 0 / Index</p>
       <section class="intro-head" aria-label="Profile">
         <img class="vn-portrait" src="assets/profile.jpg" alt="Dionisius Seraf Saputra" width="88" height="88" fetchpriority="high">
         <div>
           <h1>Dionisius Seraf Saputra</h1>
-          <p class="intro-sub">Information Technology, Universitas Brawijaya · AI Research</p>
+          <p class="intro-sub">Information Technology, Universitas Brawijaya, AI Research</p>
         </div>
       </section>
 
@@ -41,56 +43,107 @@
           mostly spending my time on AI research.
         </p>
         <p>
-          I'm not quite sure how I ended up here, but I just liked math as a way to describe how nature behaves.
-          Then linear algebra showed me eigenvectors, and realizing you can use them to compress info without
-          losing what actually matters was super cool to me. The idea of being able to represent information in
-          a compressed space is what pulled me into ML and AI, and then I dug myself through the rabbit hole of
-          Kaggle and here I am (shoutout to Kak @belati, as my main initial motivation c;).
+          My path into AI started on a Tuesday night while grinding through linear algebra homework for
+          <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-pakjoy">Pak Joy</button>'s
+            <span id="note-pakjoy" class="story-note" role="region" aria-label="TIPS 01: Pak Joy">
+              <span class="tip-head"><span class="tip-tag">TIPS 01</span><span class="tip-title">Pak Joy</span></span>
+              <span class="tip-body">Satrio Hadi Wijoyo, lecturer at FILKOM UB. Taught the linear algebra class that started this; implementative and fun to follow through.</span>
+              <span class="tip-foot"><a href="https://filkom.ub.ac.id/profile/dosen/satrio.hadi.wijoyo" target="_blank" rel="noopener">filkom.ub.ac.id ↗</a></span>
+            </span>
+          </span>
+          class, when I stumbled onto 3Blue1Brown's
+          <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-eola"><em>Essence of linear algebra</em></button>
+            <span id="note-eola" class="story-note" role="region" aria-label="TIPS 02: Essence of linear algebra">
+              <span class="tip-head"><span class="tip-tag">TIPS 02</span><span class="tip-title">Essence of linear algebra</span></span>
+              <span class="tip-body">3Blue1Brown's visual linear algebra series on YouTube. This playlist is simply super cool, you should watch it if you haven't already.</span>
+              <span class="tip-foot"><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" target="_blank" rel="noopener">youtube.com/playlist ↗</a></span>
+            </span>
+          </span>
+          playlist and got hooked on how
+          <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-3b1b">eigenvectors</button>
+            <span id="note-3b1b" class="story-note" role="region" aria-label="TIPS 03: Eigenvectors">
+              <span class="tip-head"><span class="tip-tag">TIPS 03</span><span class="tip-title">Eigenvectors</span></span>
+              <span class="tip-body">Chapter 14 of <em>Essence of linear algebra</em>. Representing complex information efficiently at lower dimensions felt so freaking cool.</span>
+              <span class="tip-foot"><a href="https://www.youtube.com/watch?v=PFDu9oVAE-g" target="_blank" rel="noopener">youtube.com/watch ↗</a></span>
+            </span>
+          </span>
+          represent complex information at lower dimensions. Not long after,
+          <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-gustav">Kak Gustav</button>
+            <span id="note-gustav" class="story-note" role="region" aria-label="TIPS 04: Kak Gustav">
+              <span class="tip-head"><span class="tip-tag">TIPS 04</span><span class="tip-title">Kak Gustav</span></span>
+              <span class="tip-body">Moch Gustav Ali Rafsandjani, a dear friend. After meeting at FILKOM Junction, his philosophy and passion bridged my math interest into AI.</span>
+              <span class="tip-foot"><a href="https://gustav-ai.dev/" target="_blank" rel="noopener">gustav-ai.dev ↗</a></span>
+            </span>
+          </span>
+          randomly walked up to say hi while I was playing osu! at FILKOM Junction, and his passion for AI and ML
+          bridged that love for math into this field. That kicked off my Kaggle rabbit hole
+          (shoutout to <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-belati">Kak @belati</button>
+            <span id="note-belati" class="story-note" role="region" aria-label="TIPS 05: Kak @belati">
+              <span class="tip-head"><span class="tip-tag">TIPS 05</span><span class="tip-title">Kak @belati</span></span>
+              <span class="tip-body">Indonesian Kaggle competitor and longtime source of inspiration.</span>
+              <span class="tip-foot"><a href="https://www.kaggle.com/belati" target="_blank" rel="noopener">kaggle.com/belati ↗</a></span>
+            </span>
+          </span>, my Kaggle idol c;), and I haven't really stopped digging since.
         </p>
         <p>
-          I personally like working on problems that aren't trivial, the kind where you actually have to dig.
-          Searching through the uncertainty is fun on its own, especially when you stumble onto an architecture
-          or idea you haven't seen before. Lately that has meant trustworthy medical AI, nanobody screening with
-          iGEM Brawijaya, and a campus social robot.
+          Since then, that digging has led to 10+ national data science awards, including GEMASTIK XIX finals in
+          <a href="projects/safety-layer/">Scientific Paper</a> and
+          <a href="projects/tb-distillation/">Data Mining</a>, and an IEEE conference paper at
+          <a href="projects/sign-blindness/">ICIIBMS 2026</a> on echocardiography. Lately, I've been working on
+          cross-cohort <a href="projects/masld-cohort/">MASLD microbiome analysis</a> and
+          <a href="projects/nanobody-design/">AI-driven nanobody design</a> with iGEM Brawijaya
+          (which even took us to Paris), plus leading the LLM stack for
+          <a href="projects/brone-talk/">Universitas Brawijaya's social robot</a>.
         </p>
         <p>
-          Outside of research, I'm usually on side quests trying to get better at games (mostly osu! right now).
-          When I want something non-competitive, I read visual novels, and Linux ricing kind of just tagged along
-          from the art side of it.
+          Outside of research, I'm usually on side quests trying to get better at games
+          (mostly <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-osu">osu!</button>
+            <span id="note-osu" class="story-note" role="region" aria-label="TIPS 06: osu!">
+              <span class="tip-head"><span class="tip-tag">TIPS 06</span><span class="tip-title">osu!</span></span>
+              <span class="tip-body">Rhythm game built around precision and speed. I love hybrids.</span>
+            </span>
+          </span> right now).
+          When I want something non-competitive, I read
+          <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-vn">visual novels</button>
+            <span id="note-vn" class="story-note" role="region" aria-label="TIPS 07: Visual Novels">
+              <span class="tip-head"><span class="tip-tag">TIPS 07</span><span class="tip-title">Visual Novels</span></span>
+              <span class="tip-body">Interactive fiction blending prose, art, and music. Currently obsessed with <em>Sakura no Uta</em>, which also inspired this site's palette.</span>
+            </span>
+          </span>,
+          and <span class="note-wrap">
+            <button class="note-trigger" type="button" aria-expanded="false" aria-controls="note-rice">Linux ricing</button>
+            <span id="note-rice" class="story-note" role="region" aria-label="TIPS 08: Linux Ricing">
+              <span class="tip-head"><span class="tip-tag">TIPS 08</span><span class="tip-title">Linux Ricing</span></span>
+              <span class="tip-body">Customizing a Linux desktop's look and feel. Running Hyprland with a Noctalia palette, the exact dark theme used on this site.</span>
+            </span>
+          </span>
+          kind of just tagged along from the art side of it.
         </p>
       </section>
 
-      <h2>I. Affiliations</h2>
-      <dl class="kv">
-        <dt>Intelligent Systems Lab</dt>
-        <dd>Research Assistant · Universitas Brawijaya (Aug. 2025 – Present)</dd>
-
-        <dt>Komdigi</dt>
-        <dd>Data Scientist Intern · AI R&amp;D (Sep. 2026 – Present)</dd>
-
-        <dt>BCC Filkom</dt>
-        <dd>Data Scientist · Basic Computing Community (May 2026 – Present)</dd>
-
-        <dt>iGEM Brawijaya</dt>
-        <dd>Dry Lab Member · SynBio Universitas Brawijaya (Apr. – Oct. 2026)</dd>
-      </dl>
-
-      <h2>II. Contact</h2>
+      <h2>Contact</h2>
       <dl class="kv">
         <dt>email</dt>
         <dd><a href="mailto:business.dionisius@gmail.com">business.dionisius@gmail.com</a></dd>
 
         <dt>github</dt>
-        <dd><a href="https://github.com/yukienjoyer7" rel="noopener">github.com/yukienjoyer7</a></dd>
+        <dd><a href="https://github.com/yukienjoyer7" target="_blank" rel="noopener">github.com/yukienjoyer7</a></dd>
 
         <dt>linkedin</dt>
-        <dd><a href="https://linkedin.com/in/dionisius-seraf-saputra" rel="noopener">linkedin.com/in/dionisius-seraf-saputra</a></dd>
+        <dd><a href="https://linkedin.com/in/dionisius-seraf-saputra" target="_blank" rel="noopener">linkedin.com/in/dionisius-seraf-saputra</a></dd>
       </dl>
     </main>
 
     <footer>
       <span>Dionisius Seraf Saputra</span>
-      <span>index</span>
+      <span>chapter 0 / index</span>
     </footer>
   </div>
 </body>

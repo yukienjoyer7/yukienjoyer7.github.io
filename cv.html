@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV — Dionisius Seraf Saputra</title>
-  <meta name="description" content="Curriculum Vitae of Dionisius Seraf Saputra.">
+  <meta name="description" content="Visual Curriculum Vitae of Dionisius Seraf Saputra — education, research, experience, skills, and awards.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
@@ -21,183 +21,231 @@
           <li><a href="projects.html">projects</a></li>
         </ul>
       </nav>
-      <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
     </header>
 
     <main>
-      <p class="scene-label">Chapter I &mdash; Curriculum Vitae</p>
+      <p class="scene-label">Chapter I / Curriculum Vitae</p>
       <h1>Dionisius Seraf Saputra</h1>
       <p class="mono muted">
-        <a href="mailto:business.dionisius@gmail.com">business.dionisius@gmail.com</a> ·
-        <a href="https://github.com/yukienjoyer7" rel="noopener">github</a> ·
-        <a href="https://linkedin.com/in/dionisius-seraf-saputra" rel="noopener">linkedin</a>
+        <a href="mailto:business.dionisius@gmail.com">business.dionisius@gmail.com</a>,
+        <a href="https://github.com/yukienjoyer7" target="_blank" rel="noopener">github</a>,
+        <a href="https://linkedin.com/in/dionisius-seraf-saputra" target="_blank" rel="noopener">linkedin</a>
       </p>
 
       <div class="actions">
-        <a href="assets/CV_Dionisius_Seraf_Saputra.pdf">[download pdf]</a>
+        <a href="assets/CV_Dionisius_Seraf_Saputra.pdf">[download ats pdf]</a>
         <a href="javascript:window.print()">[print page]</a>
       </div>
 
-      <h2>I. Education</h2>
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Universitas Brawijaya</h3>
-          <span class="entry-meta">Malang, Indonesia · 2024 – Present</span>
-        </div>
-        <div class="entry-sub">Bachelor of Information Technology (Undergraduate)</div>
-        <p>GPA: 4.00/4.00</p>
+      <h2>I. Experience &amp; Education</h2>
+      <ol class="timeline">
+        <li class="tl-item">
+          <div class="tl-head">
+            <img class="tl-logo" src="assets/cv/logos/komdigi.svg" alt="Komdigi logo" width="48" height="40">
+            <div class="tl-title-wrap">
+              <div class="tl-role">Data Scientist Intern</div>
+              <div class="tl-org">Ministry of Communication and Digital Affairs (Komdigi)</div>
+            </div>
+            <span class="tl-date">Sep. 2026 – Present</span>
+          </div>
+          <p class="tl-desc">
+            Designed a modular CCTV intelligence architecture for object detection, person-crop classification, and temporal video action recognition.
+          </p>
+          <ul class="tl-metrics">
+            <li>YOLO26s flag: 0.922 mAP50</li>
+            <li>MobileNetV4 smoking: 82.7% F1</li>
+            <li>MoViNet-A0 violence: 88.0% F1</li>
+          </ul>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-head">
+            <img class="tl-logo" src="assets/cv/logos/bcc.png" alt="Basic Computing Community logo" width="48" height="40">
+            <div class="tl-title-wrap">
+              <div class="tl-role">Data Scientist</div>
+              <div class="tl-org">Basic Computing Community (BCC Filkom)</div>
+            </div>
+            <span class="tl-date">May 2026 – Present</span>
+          </div>
+          <p class="tl-desc">
+            Facilitate technical workshops and research-paper discussions; co-develop AI safety tooling (<a href="projects/agentgate/">AgentGate</a>).
+          </p>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-head">
+            <img class="tl-logo" src="assets/cv/logos/igem.png" alt="iGEM Brawijaya logo" width="48" height="40">
+            <div class="tl-title-wrap">
+              <div class="tl-role">Dry Lab Member (iGEM 2026)</div>
+              <div class="tl-org">SynBio Universitas Brawijaya</div>
+            </div>
+            <span class="tl-date">Apr. – Oct. 2026</span>
+          </div>
+          <p class="tl-desc">
+            Built a screening pipeline for ~70,000 AI-generated nanobody designs across 5 DBTL cycles (<a href="projects/nanobody-design/">CATCHERs</a>), ran replicated all-atom GROMACS simulations, and processed 16S rRNA cohorts with QIIME 2/DADA2/SILVA (<a href="projects/masld-cohort/">MASLD study</a>).
+          </p>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-head">
+            <img class="tl-logo" src="assets/cv/logos/ub.png" alt="Universitas Brawijaya logo" width="48" height="40">
+            <div class="tl-title-wrap">
+              <div class="tl-role">Research Assistant</div>
+              <div class="tl-org">Intelligent Systems Laboratory, Universitas Brawijaya</div>
+            </div>
+            <span class="tl-date">Aug. 2025 – Present</span>
+          </div>
+          <p class="tl-desc">
+            Collaborate with lecturers on biomedical AI, computer vision, NLP, and multimodal learning; fine-tuned BioBERT and CNN-BiLSTM on Revised JNLPBA; mentor probationary lab members.
+          </p>
+        </li>
+
+        <li class="tl-item">
+          <div class="tl-head">
+            <img class="tl-logo" src="assets/cv/logos/ub.png" alt="Universitas Brawijaya logo" width="48" height="40">
+            <div class="tl-title-wrap">
+              <div class="tl-role">B.S. in Information Technology (Undergraduate)</div>
+              <div class="tl-org">Universitas Brawijaya, Malang</div>
+            </div>
+            <span class="tl-date">2024 – Present</span>
+          </div>
+          <ul class="tl-metrics">
+            <li>GPA 4.00 / 4.00</li>
+            <li>Semester 5</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>II. Publication &amp; Selected Work</h2>
+      <div class="pub-card">
+        <div class="pub-venue">ICIIBMS 2026, IEEE Conference Paper (Presenter)</div>
+        <p class="pub-title">
+          <a href="projects/sign-blindness/">Sign Blindness and the Limits of Overlap Metrics for Ejection Fraction in Automated Echocardiography</a>
+        </p>
+        <p class="pub-authors">Nafis Naufal Rahman, <strong>Dionisius Seraf Saputra</strong>, and Novanto Yudistira</p>
+        <p class="pub-summary">
+          Across 10,524 patients (CAMUS &amp; EchoNet-Dynamic), Dice weakly predicted EF error (R&sup2; = 0.19); opposite-sign phase errors caused 2.03&times; larger EF errors, and 7.5% of best-Dice-quartile cases still exceeded 10 EF points.
+        </p>
       </div>
 
-      <h2>II. Research Interests</h2>
-      <p>
-        Trustworthy AI, AI safety and uncertainty calibration, large language models,
-        multimodal learning, and robust model evaluation.
+      <p class="muted cv-more-note">
+        Full write-ups for <a href="projects/safety-layer/">Radiology VLM Safety Layer</a>,
+        <a href="projects/tb-distillation/">Cross-Modal TB Distillation</a>,
+        <a href="projects/brone-talk/">BRONE Talk</a>,
+        <a href="projects/nanobody-design/">CATCHERs</a>,
+        <a href="projects/masld-cohort/">MASLD Microbiome</a>,
+        <a href="projects/poisson-so/">POISSON 2026</a>, and
+        <a href="projects/agentgate/">AgentGate</a> live on <a href="projects.html">projects</a>.
       </p>
 
-      <h2>III. Publications &amp; Conference Presentations</h2>
-      <div class="entry">
-        <p>
-          Nafis Naufal Rahman, <strong>Dionisius Seraf Saputra</strong>, and Novanto Yudistira.
-          &ldquo;Sign Blindness and the Limits of Overlap Metrics for Ejection Fraction in Automated Echocardiography.&rdquo;
-          <em>ICIIBMS 2026</em>, Okinawa, Japan. Conference paper; presented by Dionisius Seraf Saputra.
-        </p>
-        <ul>
-          <li>Co-authored a study across CAMUS and EchoNet-Dynamic (10,524 patients), evaluating Dice against segmentation-induced ejection fraction (EF) error using U-Net predictions and Simpson&rsquo;s method of discs.</li>
-          <li>Found that Dice weakly predicted EF error (R&sup2; = 0.19); an unbiased boundary-noise null model reproduced the decoupling (R&sup2; = 0.27), with opposite-sign phase errors causing 2.03&times; larger EF errors despite identical Dice distributions in simulation.</li>
-          <li>Reported that 7.5% of patients in the best Dice quartile still had EF errors above 10 percentage points; poor image quality was associated with higher odds of large EF error (adjusted OR 4.89).</li>
-        </ul>
-      </div>
-
-      <h2>IV. Selected Research &amp; AI Projects</h2>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Calibrated Safety Layer for Radiology VLMs</h3>
-          <span class="entry-meta">2026</span>
+      <h2>III. Tech Stack</h2>
+      <div class="skill-groups">
+        <div class="skill-group">
+          <div class="skill-label">Programming &amp; ML</div>
+          <ul class="stack-list">
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/python/9c3b7a" alt="" width="13" height="13">Python</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/pytorch/9c3b7a" alt="" width="13" height="13">PyTorch</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/scikitlearn/9c3b7a" alt="" width="13" height="13">scikit-learn</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/pandas/9c3b7a" alt="" width="13" height="13">pandas</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/numpy/9c3b7a" alt="" width="13" height="13">NumPy</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/huggingface/9c3b7a" alt="" width="13" height="13">Transformers</li>
+          </ul>
         </div>
-        <div class="entry-sub">GEMASTIK XIX – National Scientific Paper Finalist | Second Author</div>
-        <ul>
-          <li>Built a BioMedCLIP + MLP safety router for VILA-M3 to select compatible medical imaging experts before generation; the final safety layer used temperature scaling and confidence-based abstention.</li>
-          <li>Designed in-distribution, unseen-template, paraphrase, and cross-modal mismatch evaluations to assess robustness and safe abstention on incompatible image–query pairs.</li>
-          <li>The final team model reduced expert misdispatch from 8% to 0% in the reported evaluation, achieved 98.5% accuracy on unseen templates and 88.2% on paraphrases, and attained 0.069 ECE with multimodal inputs.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>BRONE Talk – Conversational AI</h3>
-          <span class="entry-meta">2026</span>
+        <div class="skill-group">
+          <div class="skill-label">NLP &amp; AI Systems</div>
+          <ul class="stack-list">
+            <li>BioBERT</li>
+            <li>BioMedCLIP</li>
+            <li>LoRA</li>
+            <li>BM25 &amp; Embedding Retrieval</li>
+            <li>llama.cpp</li>
+          </ul>
         </div>
-        <div class="entry-sub">Universitas Brawijaya | Team Lead &amp; LLM Engineer</div>
-        <ul>
-          <li>Led STT, TTS, and RAG workstreams and built the DeepSeek response layer with hybrid BM25/embedding retrieval, reranking, and grounding checks for university-specific questions.</li>
-          <li>Integrated the conversational pipeline on an Intel NUC with cloud/local STT fallback and Piper TTS; internal development logs recorded approximately 5–7 s question-to-speech latency for LLM turns.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>AgentGate – AI Agent Safety Guardrails</h3>
-          <span class="entry-meta">2026</span>
+        <div class="skill-group">
+          <div class="skill-label">Computational Biology</div>
+          <ul class="stack-list">
+            <li>QIIME 2 / DADA2</li>
+            <li>GROMACS</li>
+            <li>RFdiffusion</li>
+            <li>ProteinMPNN</li>
+            <li>RFantibody</li>
+            <li>PyRosetta</li>
+          </ul>
         </div>
-        <div class="entry-sub">Basic Computing Community | Collaborative Engineering Project</div>
-        <ul>
-          <li>Co-developed a Python-based guardrail system integrating pre-execution policy enforcement, human-in-the-loop approval, and audit logging to control autonomous agent actions.</li>
-        </ul>
-      </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Cross-Modal Distillation for Drug-Resistant TB Triage</h3>
-          <span class="entry-meta">2026</span>
+        <div class="skill-group">
+          <div class="skill-label">Engineering</div>
+          <ul class="stack-list">
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/git/9c3b7a" alt="" width="13" height="13">Git</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/docker/9c3b7a" alt="" width="13" height="13">Docker</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/linux/9c3b7a" alt="" width="13" height="13">Linux</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/fastapi/9c3b7a" alt="" width="13" height="13">FastAPI</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/postgresql/9c3b7a" alt="" width="13" height="13">PostgreSQL</li>
+            <li><img class="stack-icon" src="https://cdn.simpleicons.org/eclipse-mosquitto/9c3b7a" alt="" width="13" height="13">MQTT</li>
+          </ul>
         </div>
-        <div class="entry-sub">GEMASTIK XIX – National Data Mining Finalist | First Author</div>
-        <ul>
-          <li>Co-designed teacher–student experiments on 6,758 TB Portals patients with patient-grouped splits, 15-seed comparisons, and unimodal-teacher controls.</li>
-          <li>Found that rifampicin distillation did not significantly outperform the image-only baseline (p = 0.35); the image-only student achieved 0.786 AUROC. Co-authored analysis of 133 Indonesian TB genomes to assess lineage representation gaps.</li>
-        </ul>
       </div>
 
-      <h2>V. Research &amp; Professional Experience</h2>
+      <h2>IV. Honors &amp; Certificates</h2>
+      <p class="muted cv-cert-hint">Click any certificate to inspect.</p>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Intelligent Systems Laboratory, Universitas Brawijaya</h3>
-          <span class="entry-meta">Aug. 2025 – Present</span>
-        </div>
-        <div class="entry-sub">Research Assistant</div>
-        <ul>
-          <li>Collaborate with lecturers and lab members on biomedical AI, computer vision, NLP, computational biology, and multimodal learning research.</li>
-          <li>Fine-tuned BioBERT and CNN-BiLSTM on the Revised JNLPBA corpus for five-class biomedical named entity recognition, using class-weighted loss to address label imbalance.</li>
-          <li>Mentor probationary lab members through weekly research progress reviews and methodological feedback.</li>
-        </ul>
+      <div class="cert-grid">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-kti-finalist.jpg" data-cert-title="GEMASTIK XIX — National Scientific Paper Finalist">
+          <img src="assets/cv/certs/gemastik-kti-finalist.jpg" alt="GEMASTIK XIX Scientific Paper Finalist certificate" loading="lazy">
+          <span class="cert-cap">GEMASTIK XIX, Scientific Paper Finalist</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-dm-finalist.jpg" data-cert-title="GEMASTIK XIX — National Data Mining Finalist">
+          <img src="assets/cv/certs/gemastik-dm-finalist.jpg" alt="GEMASTIK XIX Data Mining Finalist certificate" loading="lazy">
+          <span class="cert-cap">GEMASTIK XIX, Data Mining Finalist</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/compfest-double-certificate.jpg" data-cert-title="COMPFEST 18 — Best Participant & Best Team, Data Science Academy (UI)">
+          <img src="assets/cv/certs/compfest-double-certificate.jpg" alt="COMPFEST 18 Best Participant and Best Team certificate" loading="lazy">
+          <span class="cert-cap">COMPFEST 18 (UI), Best Participant &amp; Team</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/minetoday-2nd-winner.jpg" data-cert-title="MineToday Data Mining — 2nd Place (IPB University)">
+          <img src="assets/cv/certs/minetoday-2nd-winner.jpg" alt="MineToday IPB 2nd Place certificate" loading="lazy">
+          <span class="cert-cap">MineToday (IPB), 2nd Place</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/itconvert-2nd-winner.jpg" data-cert-title="IT Convert 2026 — 2nd Place (Universitas Jember)">
+          <img src="assets/cv/certs/itconvert-2nd-winner.jpg" alt="IT Convert 2026 2nd Place certificate" loading="lazy">
+          <span class="cert-cap">IT Convert 2026 (UNEJ), 2nd Place</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/ndacc-2nd-winner.jpg" data-cert-title="SYNAPSE / NDACC 2026 Data Analyst Case — 2nd Place (Universitas Lamappapoleonro)">
+          <img src="assets/cv/certs/ndacc-2nd-winner.jpg" alt="SYNAPSE / NDACC 2026 2nd Place certificate" loading="lazy">
+          <span class="cert-cap">SYNAPSE / NDACC 2026, 2nd Place</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/joints-finalist.jpg" data-cert-title="JOINTS 2026 Data Science — National Finalist (UGM)">
+          <img src="assets/cv/certs/joints-finalist.jpg" alt="JOINTS 2026 UGM Finalist certificate" loading="lazy">
+          <span class="cert-cap">JOINTS 2026 (UGM), Finalist</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/datathon-semifinalist.jpg" data-cert-title="Datathon 2026 — National Semifinalist (UI)">
+          <img src="assets/cv/certs/datathon-semifinalist.jpg" alt="Datathon 2026 UI Semifinalist certificate" loading="lazy">
+          <span class="cert-cap">Datathon 2026 (UI), Semifinalist</span>
+        </button>
+
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/lktin-finalist.jpg" data-cert-title="LKTIN VIII Scientific Writing — National Finalist (Universitas Riau)">
+          <img src="assets/cv/certs/lktin-finalist.jpg" alt="LKTIN VIII Scientific Writing Finalist certificate" loading="lazy">
+          <span class="cert-cap">LKTIN VIII (UNRI), Finalist</span>
+        </button>
       </div>
 
-      <div class="entry">
-        <div class="entry-head">
-          <h3>SynBio Universitas Brawijaya</h3>
-          <span class="entry-meta">Apr. – Oct. 2026</span>
-        </div>
-        <div class="entry-sub">Dry Lab Member | iGEM 2026</div>
-        <ul>
-          <li>Built a screening pipeline for approximately 70,000 AI-generated nanobody designs and refined candidate selection across five DBTL cycles using structural confidence, interaction pAE, chain-break checks, and PyRosetta scoring.</li>
-          <li>Ran extended, replicated all-atom GROMACS simulations; assessed RMSD equilibration and MM-PBSA/MM-GBSA binding free energy to rank wet-lab candidates.</li>
-          <li>Processed 16S rRNA sequencing projects using cutadapt, QIIME2/DADA2, and SILVA taxonomy to identify microbial signatures distinguishing study groups.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Ministry of Communication and Digital Affairs (Komdigi)</h3>
-          <span class="entry-meta">Sep. 2026 – Present</span>
-        </div>
-        <div class="entry-sub">Data Scientist Intern</div>
-        <ul>
-          <li>Designed a modular CCTV intelligence architecture for object detection, person-crop classification, and temporal video action recognition.</li>
-          <li>Evaluated YOLO26s for flag detection (0.922 &plusmn; 0.085 mAP50), MobileNetV4 for smoking classification (82.7% F1), and MoViNet-A0 for violence recognition (88.0% F1).</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <h3>Basic Computing Community (BCC)</h3>
-          <span class="entry-meta">May 2026 – Present</span>
-        </div>
-        <div class="entry-sub">Data Scientist</div>
-        <ul>
-          <li>Facilitate technical workshops and research-paper discussions; co-develop AI safety tooling (AgentGate).</li>
-        </ul>
-      </div>
-
-      <h2>VI. Technical Skills</h2>
-      <dl class="kv">
-        <dt>Programming / ML</dt>
-        <dd>Python, PyTorch, scikit-learn, pandas, NumPy, Hugging Face Transformers</dd>
-
-        <dt>NLP / AI systems</dt>
-        <dd>BioBERT, BioMedCLIP, LoRA, BM25, embedding retrieval, llama.cpp</dd>
-
-        <dt>Computational biology</dt>
-        <dd>QIIME2, DADA2, GROMACS, RFdiffusion, ProteinMPNN, RFAntibody, PyRosetta</dd>
-
-        <dt>Engineering</dt>
-        <dd>Git, Docker, Linux, FastAPI, PostgreSQL, MQTT</dd>
-      </dl>
-
-      <h2>VII. Honors &amp; Awards</h2>
-      <ul>
-        <li>[National] Finalist of GEMASTIK XIX Scientific Paper.</li>
-        <li>[National] Finalist of GEMASTIK XIX Data Mining.</li>
-        <li>[National] Best Participant &amp; Best Team of COMPFEST 18 Data Science Academy (Universitas Indonesia).</li>
-        <li>[National] 2nd Place of MineToday Data Mining (IPB University).</li>
-        <li>[National] 2nd Place of SYNAPSE 2026 Data Analyst Case (Universitas Lamappapoleonro).</li>
-        <li>[National] Finalist of JOINTS 2026 Data Science (UGM).</li>
-        <li>[National] Finalist of Dateraquest Machine Learning Competition (ITERA).</li>
-        <li>[National] Finalist of Data Slayer 4.0 Machine Learning Competition (Telkom University).</li>
-        <li>[National] Semifinalist of Datathon 2026 (Universitas Indonesia).</li>
-        <li>[National] Finalist of LKTIN VIII Scientific Writing (Universitas Riau).</li>
-        <li>[National] 2nd Place of IT Convert 2026 (Universitas Jember).</li>
-        <li>[National] Finalist of HackNusa 2026 (Telkom University &times; Kaspersky).</li>
+      <ul class="other-awards">
+        <li>Finalist, Dateraquest Machine Learning Competition (ITERA)</li>
+        <li>Finalist, Data Slayer 4.0 Machine Learning Competition (Telkom University)</li>
+        <li>Finalist, HackNusa 2026 (Telkom University &times; Kaspersky)</li>
       </ul>
     </main>
 
@@ -206,5 +254,15 @@
       <span>chapter I / cv</span>
     </footer>
   </div>
+
+  <dialog id="cert-lightbox" class="lightbox" aria-label="Certificate preview">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightbox-title" class="lightbox-title"></span>
+        <button id="lightbox-close" class="theme-btn" type="button">[close]</button>
+      </div>
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
 </body>
 </html>
