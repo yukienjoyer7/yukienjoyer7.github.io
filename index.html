@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dionisius Seraf Saputra</title>
+  <meta name="description" content="Applied AI Research, Computational Biology, and Machine Learning Engineering. CV and selected work of Dionisius Seraf Saputra.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">index</a></li>
+          <li><a href="cv.html">cv</a></li>
+          <li><a href="projects.html">projects</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
+    </header>
+
+    <main>
+      <p class="scene-label">Scene 01 / Index</p>
+      <h1 class="sr-only">Dionisius Seraf Saputra</h1>
+
+      <section class="vn-box" aria-label="Introduction dialogue">
+        <div class="vn-speaker">Dionisius Seraf Saputra</div>
+        <div class="vn-body">
+          <img class="vn-portrait" src="assets/profile.jpg" alt="Dionisius Seraf Saputra" width="96" height="96" fetchpriority="high">
+          <div class="vn-stage">
+            <button id="vn-advance" class="vn-advance" type="button" aria-label="Advance dialogue">
+              <span id="vn-line" class="vn-line">Hi, I'm Dion. I'm a 5th-semester IT student at Universitas Brawijaya, mostly spending my time on AI research.</span>
+              <span class="vn-prompt-row">
+                <span id="vn-hint" class="vn-hint">click to continue</span>
+                <span id="vn-progress" class="vn-progress">1/4</span>
+                <span class="vn-cursor" aria-hidden="true">▾</span>
+              </span>
+            </button>
+
+            <div id="vn-branch" class="vn-branch" hidden role="group" aria-label="Dialogue choices">
+              <button id="vn-opt-work" class="vn-branch-btn" type="button">What are you working on lately?</button>
+              <button id="vn-opt-replay" class="vn-branch-btn" type="button">Read from the start</button>
+            </div>
+          </div>
+        </div>
+        <div class="vn-cmd" aria-label="Dialogue controls">
+          <button id="vn-next" type="button">Next</button>
+          <button id="vn-log-btn" type="button" aria-expanded="false" aria-controls="vn-log">Log</button>
+          <a href="assets/CV_Dionisius_Seraf_Saputra.pdf">Save</a>
+          <button id="vn-cfg-btn" type="button" aria-expanded="false" aria-controls="vn-cfg">Config</button>
+        </div>
+      </section>
+
+      <section id="vn-log" class="vn-drawer" hidden aria-label="Dialogue backlog">
+        <p class="vn-drawer-title">Backlog</p>
+        <ul class="vn-log-list">
+          <li>Hi, I'm Dion. I'm a 5th-semester IT student at Universitas Brawijaya, mostly spending my time on AI research.</li>
+          <li>I'm not quite sure how I ended up here, but I just liked math as a way to describe how nature behaves. Then linear algebra showed me eigenvectors, and realizing you can use them to compress info without losing what actually matters was super cool to me. The idea of being able to represent information in a compressed space is what pulled me into ML and AI, and then I dug myself through the rabbit hole of Kaggle and here I am (shoutout to Kak @belati, as my main initial motivation c;).</li>
+          <li>I personally like working on problems that aren't trivial, the kind where you actually have to dig. Searching through the uncertainty is fun on its own, especially when you stumble onto an architecture or idea you haven't seen before.</li>
+          <li>Outside of research, I'm usually on side quests trying to get better at games (mostly osu! right now). When I want something non-competitive, I read visual novels, and Linux ricing kind of just tagged along from the art side of it.</li>
+        </ul>
+      </section>
+
+      <section id="vn-cfg" class="vn-drawer" hidden aria-label="Display configuration">
+        <p class="vn-drawer-title">Config</p>
+        <div class="vn-config-row">
+          <button id="cfg-theme" class="theme-btn" type="button">theme: light</button>
+          <button id="cfg-petals" class="theme-btn" type="button">petals: on</button>
+        </div>
+      </section>
+
+      <h2>I. Affiliations</h2>
+      <dl class="kv">
+        <dt>Intelligent Systems Lab</dt>
+        <dd>Research Assistant · Universitas Brawijaya (Aug. 2025 – Present)</dd>
+
+        <dt>Komdigi</dt>
+        <dd>Data Scientist Intern · AI R&amp;D (Sep. 2026 – Present)</dd>
+
+        <dt>BCC Filkom</dt>
+        <dd>Data Scientist · Basic Computing Community (May 2026 – Present)</dd>
+
+        <dt>iGEM Brawijaya</dt>
+        <dd>Dry Lab Member · SynBio Universitas Brawijaya (Apr. – Oct. 2026)</dd>
+      </dl>
+
+      <h2>II. Contact</h2>
+      <dl class="kv">
+        <dt>email</dt>
+        <dd><a href="mailto:business.dionisius@gmail.com">business.dionisius@gmail.com</a></dd>
+
+        <dt>github</dt>
+        <dd><a href="https://github.com/yukienjoyer7" rel="noopener">github.com/yukienjoyer7</a></dd>
+
+        <dt>linkedin</dt>
+        <dd><a href="https://linkedin.com/in/dionisius-seraf-saputra" rel="noopener">linkedin.com/in/dionisius-seraf-saputra</a></dd>
+      </dl>
+    </main>
+
+    <footer>
+      <span>Dionisius Seraf Saputra</span>
+      <span>scene 01 / index</span>
+    </footer>
+  </div>
+</body>
+</html>

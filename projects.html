@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Dionisius Seraf Saputra</title>
+  <meta name="description" content="Selected research and engineering projects by Dionisius Seraf Saputra.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        <ul class="nav">
+          <li><a href="index.html">index</a></li>
+          <li><a href="cv.html">cv</a></li>
+          <li><a href="projects.html" aria-current="page">projects</a></li>
+        </ul>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+    </header>
+
+    <main>
+      <p class="scene-label">Chapter II &mdash; Selected Works</p>
+      <h1>Selected Research &amp; Projects</h1>
+      <p class="muted">
+        Published work, national research competitions, and applied AI systems — from molecules to multimodal decision-making.
+      </p>
+
+      <div class="actions">
+        <a href="assets/Portofolio_Dionisius_Seraf_Saputra.pdf">[download portfolio pdf]</a>
+      </div>
+
+      <article class="project" id="safety-layer">
+        <div class="project-index">01 // Medical Multimodal AI · GEMASTIK 2026 Scientific Paper Finalist</div>
+        <h3>Calibrated Safety Layer for Radiology VLMs</h3>
+        <p class="project-q">Can a radiology VLM know which expert model to call, and when to call none at all?</p>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>BioMedCLIP</li>
+        </ul>
+        <p><strong>Role:</strong> Second author. Built the BioMedCLIP + MLP router and designed the IID, held-out, paraphrase, and cross-modal evaluations.</p>
+        <p><strong>Problem:</strong> VILA-M3 routes by writing expert tokens that a regex parses (73% accurate overall, 36% on chest X-ray). A wrong call, like a brain-tumor segmenter on an abdominal CT, returns a confident but meaningless mask.</p>
+        <p><strong>Approach:</strong> A safety layer decides before generation. Frozen BioMedCLIP image and text embeddings feed a small MLP (263K parameters, 23.7 ms per query), and a temperature-scaled gate abstains below &tau;. Hard negatives teach it to refuse wrong-modality pairs.</p>
+        <div class="pipeline">image + query &rarr; BioMedCLIP &rarr; MLP &rarr; confidence gate &rarr; expert, or abstain</div>
+        <p><strong>Results:</strong> Reduced expert misdispatch from 8% to 0%, +17.5 pp over the best parser, and 98.5% accuracy on unseen templates.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Router input</th>
+              <th>None acc.</th>
+              <th>ECE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Image only</td>
+              <td>0.0%</td>
+              <td>0.367</td>
+            </tr>
+            <tr>
+              <td>Text only</td>
+              <td>100%</td>
+              <td>0.649</td>
+            </tr>
+            <tr>
+              <td>Image + text</td>
+              <td>100%</td>
+              <td>0.069</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted"><strong>Limits:</strong> Technical validation only, with no radiologist review or hospital data yet. Paraphrased questions (88.2%) remain the weakest split.</p>
+      </article>
+
+      <article class="project" id="sign-blindness">
+        <div class="project-index">02 // Medical Imaging AI · ICIIBMS 2026 IEEE Conference Paper</div>
+        <h3>Sign Blindness in Automated Echocardiography</h3>
+        <p class="project-q">How much does Dice, the metric every paper reports, tell us about the ejection fraction clinicians act on?</p>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>U-Net</li>
+          <li>CAMUS</li>
+          <li>EchoNet-Dynamic</li>
+        </ul>
+        <p><strong>Role:</strong> Second author; presented the paper at ICIIBMS 2026 in Okinawa, Japan.</p>
+        <p><strong>Problem:</strong> Segmentation papers report Dice, but treatment follows ejection fraction (EF). Two EchoNet patients at Dice 0.946 and 0.937 have EF errors of 1 and 23 points.</p>
+        <p><strong>Approach:</strong> A 2D U-Net on CAMUS and EchoNet-Dynamic (10,524 patients), EF from a Simpson&rsquo;s pipeline validated on expert contours (r = 0.971), and a null model adding unbiased noise to expert contours to isolate the mechanism.</p>
+        <div class="pipeline">U-Net masks &rarr; Simpson&rsquo;s EF &rarr; EF error vs Dice, against a null model</div>
+        <p><strong>Results:</strong> R&sup2; = 0.19 between Dice and EF error; 1 in 5 cases had EF error over 10 points; opposite-sign phase errors caused 2.03&times; larger EF error.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Expert quality grade (CAMUS)</th>
+              <th>Dice</th>
+              <th>EF error &gt; 10 pts</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Good</td>
+              <td>0.899</td>
+              <td>11.5%</td>
+            </tr>
+            <tr>
+              <td>Medium</td>
+              <td>0.890</td>
+              <td>12.7%</td>
+            </tr>
+            <tr>
+              <td>Poor</td>
+              <td>0.870</td>
+              <td>38.3%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted"><strong>Limits:</strong> Single-centre retrospective data; the reference is expert echo contours, not CMR, and frame selection is not separated.</p>
+      </article>
+
+      <article class="project" id="tb-distillation">
+        <div class="project-index">03 // Biomedical Machine Learning · GEMASTIK 2026 Data Mining Finalist</div>
+        <h3>Cross-Modal Distillation for Drug-Resistant TB</h3>
+        <p class="project-q">Can a chest X-ray model learn what genomics knows about drug resistance, for clinics without sequencing?</p>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>RAD-DINO</li>
+        </ul>
+        <p><strong>Role:</strong> First author. Co-designed teacher–student experiments, patient-grouped splits, 15-seed comparisons, and unimodal-teacher controls; co-authored the 133-genome analysis.</p>
+        <p><strong>Problem:</strong> Rifampicin resistance is confirmed with GeneXpert, which primary clinics have too few of. Multimodal models needing X-ray and genome at inference are unrealistic where only an X-ray machine exists.</p>
+        <p><strong>Approach:</strong> A teacher sees genomics and clinical notes as privileged information in training only; an image-only RAD-DINO student learns from it across 6,758 TB Portals patients with patient-grouped splits, 15 seeds, and lineage-stratified evaluation.</p>
+        <div class="pipeline">X-ray + genome &rarr; teacher &rarr; distil &rarr; X-ray-only student &rarr; triage</div>
+        <p><strong>Results:</strong> 0.786 X-ray-only AUROC (1.72&times; cases caught vs random); 30.1% L1/EAI lineage share in Indonesia. Unimodal-teacher controls showed the gain was not cross-modal transfer.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Distilled student</th>
+              <th>AUROC</th>
+              <th>p</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Rifampicin, full teacher</td>
+              <td>0.771</td>
+              <td>0.35</td>
+            </tr>
+            <tr>
+              <td>Outcome, full teacher</td>
+              <td>0.721</td>
+              <td>0.008</td>
+            </tr>
+            <tr>
+              <td>Outcome, image-only teacher</td>
+              <td>0.726</td>
+              <td>0.004</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted"><strong>Limits:</strong> Labels are genotypic and the cohort is mostly L2/L4; Indonesian L1/EAI strains have no paired X-rays yet.</p>
+      </article>
+
+      <article class="project" id="brone-talk">
+        <div class="project-index">04 // LLM &amp; Robotics Engineering · Team Lead &amp; LLM Engineer · 2026</div>
+        <h3>BRONE Talk</h3>
+        <p class="project-q">Can a campus social robot answer spoken questions end to end, quickly and grounded in university facts?</p>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>DeepSeek</li>
+          <li>llama.cpp</li>
+          <li>MQTT</li>
+        </ul>
+        <p><strong>Role:</strong> Team Lead and LLM Engineer. Coordinated STT, TTS, and RAG teams and built the DeepSeek response layer with hybrid retrieval, reranking, and grounding checks.</p>
+        <p><strong>Problem:</strong> Six subsystems fire in sequence for one spoken answer, each adding latency and its own failure mode, while answers must stay grounded in university-specific facts.</p>
+        <p><strong>Approach:</strong> Separated STT, RAG, LLM, and TTS behind fixed interfaces. Retrieval combines BM25 with bge-m3 embeddings, reranks, and checks grounding before DeepSeek answers; deployed on an Intel NUC over MQTT.</p>
+        <div class="pipeline">wake word &rarr; STT &rarr; hybrid RAG &rarr; DeepSeek LLM &rarr; Piper TTS &rarr; robot</div>
+        <p><strong>Results:</strong> End-to-end conversation loop at roughly 5–7 seconds question-to-speech in internal development logs.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Component</th>
+              <th>Runs on</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Wake word</td>
+              <td>openWakeWord</td>
+              <td>Device</td>
+            </tr>
+            <tr>
+              <td>STT</td>
+              <td>Cloud, local fallback</td>
+              <td>Hybrid</td>
+            </tr>
+            <tr>
+              <td>Retrieval</td>
+              <td>BM25 + bge-m3, rerank</td>
+              <td>Device</td>
+            </tr>
+            <tr>
+              <td>LLM</td>
+              <td>DeepSeek, local fallback</td>
+              <td>Hybrid</td>
+            </tr>
+            <tr>
+              <td>TTS</td>
+              <td>Piper</td>
+              <td>Device</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted"><strong>Limits:</strong> Latency is measured from internal development logs, not a production SLA.</p>
+      </article>
+
+      <article class="project" id="nanobody-design">
+        <div class="project-index">05 // Computational Biology · iGEM Brawijaya 2026 · Dry Lab</div>
+        <h3>AI-Driven Nanobody Design</h3>
+        <p class="project-q">Which of ~70,000 AI-generated nanobodies are worth the bench time against <em>Enterococcus faecalis</em>?</p>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>RFdiffusion</li>
+          <li>ProteinMPNN</li>
+          <li>GROMACS</li>
+          <li>PyRosetta</li>
+        </ul>
+        <p><strong>Role:</strong> Dry lab member. Built the Python screening pipeline, refined selection over five DBTL cycles, ran replicated GROMACS simulations, and co-developed the CATCHERs Generator app.</p>
+        <p><strong>Problem:</strong> De novo design outpaces the wet lab; isolating plausible binders against Ace, Esp, and EbpC from tens of thousands of designs is necessary before committing bench resources.</p>
+        <p><strong>Approach:</strong> Generate, then filter hard: structural confidence, C&alpha; chain-break checks, interaction pAE, and backbone-diversity limits with PyRosetta scoring. Survivors undergo replicated all-atom GROMACS runs and MM-PBSA / MM-GBSA binding free energy estimation.</p>
+        <div class="pipeline">RFdiffusion &rarr; ProteinMPNN &rarr; RFantibody &rarr; filters &rarr; survivors to GROMACS</div>
+        <p><strong>Results:</strong> Prioritised wet-lab shortlist across all three targets, ranked by binding energy rather than generation score, refined over five DBTL cycles.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Keeps designs that&hellip;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Structure</td>
+              <td>fold cleanly, no chain breaks</td>
+            </tr>
+            <tr>
+              <td>Interaction</td>
+              <td>bind with low interaction pAE</td>
+            </tr>
+            <tr>
+              <td>Diversity</td>
+              <td>add a new backbone</td>
+            </tr>
+            <tr>
+              <td>Simulation</td>
+              <td>stay stable in MD</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="muted"><strong>Scope:</strong> Computational prioritisation only; wet-lab validation comes next.</p>
+      </article>
+
+      <article class="project" id="agentgate">
+        <div class="project-index">06 // AI Safety Engineering · Basic Computing Community · 2026</div>
+        <h3>AgentGate – AI Agent Safety Guardrails</h3>
+        <ul class="tag-list">
+          <li>Python</li>
+          <li>Policy Enforcement</li>
+          <li>Audit Logging</li>
+        </ul>
+        <p>
+          Co-developed a Python-based guardrail system integrating pre-execution policy enforcement,
+          human-in-the-loop approval, and audit logging to control autonomous agent actions.
+        </p>
+      </article>
+    </main>
+
+    <footer>
+      <span>Dionisius Seraf Saputra</span>
+      <span>chapter II / projects</span>
+    </footer>
+  </div>
+</body>
+</html>
