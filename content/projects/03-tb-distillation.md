@@ -7,7 +7,7 @@ meta: Biomedical ML, GEMASTIK XIX Data Mining Finalist
 index_meta: Biomedical ML, GEMASTIK XIX Finalist
 question: Can a chest X-ray model learn what genomics knows about drug resistance, for clinics without sequencing?
 summary: Testing whether a chest X-ray model can learn genomic drug-resistance signals across 6,758 patients.
-thumb: assets/projects/tb-distillation.jpg
+thumb: assets/projects/tb-distillation.webp
 thumb_alt: Cross-Modal Distillation for Drug-Resistant TB paper preview
 repo: https://github.com/NafisNaufal/data-mining-gemastik-2026
 stack: Python:python, PyTorch:pytorch, RAD-DINO

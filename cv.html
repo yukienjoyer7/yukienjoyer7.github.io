@@ -8,9 +8,10 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
+  <script>(function(){try{if(localStorage.getItem("dion-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dion-petals")==="off")document.documentElement.setAttribute("data-petals","off")}catch(_){}})();</script>
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -148,12 +149,12 @@
         <div class="skill-group">
           <div class="skill-label">Programming &amp; ML</div>
           <ul class="stack-list">
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/python/9c3b7a" alt="" width="13" height="13">Python</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/pytorch/9c3b7a" alt="" width="13" height="13">PyTorch</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/scikitlearn/9c3b7a" alt="" width="13" height="13">scikit-learn</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/pandas/9c3b7a" alt="" width="13" height="13">pandas</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/numpy/9c3b7a" alt="" width="13" height="13">NumPy</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/huggingface/9c3b7a" alt="" width="13" height="13">Transformers</li>
+            <li><img class="stack-icon" src="assets/icons/python.svg" alt="" width="13" height="13">Python</li>
+            <li><img class="stack-icon" src="assets/icons/pytorch.svg" alt="" width="13" height="13">PyTorch</li>
+            <li><img class="stack-icon" src="assets/icons/scikitlearn.svg" alt="" width="13" height="13">scikit-learn</li>
+            <li><img class="stack-icon" src="assets/icons/pandas.svg" alt="" width="13" height="13">pandas</li>
+            <li><img class="stack-icon" src="assets/icons/numpy.svg" alt="" width="13" height="13">NumPy</li>
+            <li><img class="stack-icon" src="assets/icons/huggingface.svg" alt="" width="13" height="13">Transformers</li>
           </ul>
         </div>
 
@@ -183,12 +184,12 @@
         <div class="skill-group">
           <div class="skill-label">Engineering</div>
           <ul class="stack-list">
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/git/9c3b7a" alt="" width="13" height="13">Git</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/docker/9c3b7a" alt="" width="13" height="13">Docker</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/linux/9c3b7a" alt="" width="13" height="13">Linux</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/fastapi/9c3b7a" alt="" width="13" height="13">FastAPI</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/postgresql/9c3b7a" alt="" width="13" height="13">PostgreSQL</li>
-            <li><img class="stack-icon" src="https://cdn.simpleicons.org/mqtt/9c3b7a" alt="" width="13" height="13">MQTT</li>
+            <li><img class="stack-icon" src="assets/icons/git.svg" alt="" width="13" height="13">Git</li>
+            <li><img class="stack-icon" src="assets/icons/docker.svg" alt="" width="13" height="13">Docker</li>
+            <li><img class="stack-icon" src="assets/icons/linux.svg" alt="" width="13" height="13">Linux</li>
+            <li><img class="stack-icon" src="assets/icons/fastapi.svg" alt="" width="13" height="13">FastAPI</li>
+            <li><img class="stack-icon" src="assets/icons/postgresql.svg" alt="" width="13" height="13">PostgreSQL</li>
+            <li><img class="stack-icon" src="assets/icons/mqtt.svg" alt="" width="13" height="13">MQTT</li>
           </ul>
         </div>
       </div>
@@ -197,48 +198,48 @@
       <p class="muted cv-cert-hint">Click any certificate to inspect.</p>
 
       <div class="cert-grid">
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-kti-finalist.jpg" data-cert-title="GEMASTIK XIX — National Scientific Paper Finalist">
-          <img src="assets/cv/certs/gemastik-kti-finalist.jpg" alt="GEMASTIK XIX Scientific Paper Finalist certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-kti-finalist.webp" data-cert-title="GEMASTIK XIX / National Scientific Paper Finalist">
+          <img src="assets/cv/certs/thumbs/gemastik-kti-finalist.webp" alt="GEMASTIK XIX Scientific Paper Finalist certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">GEMASTIK XIX, Scientific Paper Finalist</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-dm-finalist.jpg" data-cert-title="GEMASTIK XIX — National Data Mining Finalist">
-          <img src="assets/cv/certs/gemastik-dm-finalist.jpg" alt="GEMASTIK XIX Data Mining Finalist certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/gemastik-dm-finalist.webp" data-cert-title="GEMASTIK XIX / National Data Mining Finalist">
+          <img src="assets/cv/certs/thumbs/gemastik-dm-finalist.webp" alt="GEMASTIK XIX Data Mining Finalist certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">GEMASTIK XIX, Data Mining Finalist</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/compfest-double-certificate.jpg" data-cert-title="COMPFEST 18 — Best Participant & Best Team, Data Science Academy (UI)">
-          <img src="assets/cv/certs/compfest-double-certificate.jpg" alt="COMPFEST 18 Best Participant and Best Team certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/compfest-double-certificate.webp" data-cert-title="COMPFEST 18 / Best Participant & Best Team, Data Science Academy (UI)">
+          <img src="assets/cv/certs/thumbs/compfest-double-certificate.webp" alt="COMPFEST 18 Best Participant and Best Team certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">COMPFEST 18 (UI), Best Participant &amp; Team</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/minetoday-2nd-winner.jpg" data-cert-title="MineToday Data Mining — 2nd Winner (IPB University)">
-          <img src="assets/cv/certs/minetoday-2nd-winner.jpg" alt="MineToday IPB 2nd Winner certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/minetoday-2nd-winner.webp" data-cert-title="MineToday Data Mining / 2nd Winner (IPB University)">
+          <img src="assets/cv/certs/thumbs/minetoday-2nd-winner.webp" alt="MineToday IPB 2nd Winner certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">MineToday (IPB), 2nd Winner</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/itconvert-2nd-winner.jpg" data-cert-title="IT Convert 2026 — 2nd Winner (Universitas Jember)">
-          <img src="assets/cv/certs/itconvert-2nd-winner.jpg" alt="IT Convert 2026 2nd Winner certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/itconvert-2nd-winner.webp" data-cert-title="IT Convert 2026 / 2nd Winner (Universitas Jember)">
+          <img src="assets/cv/certs/thumbs/itconvert-2nd-winner.webp" alt="IT Convert 2026 2nd Winner certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">IT Convert 2026 (UNEJ), 2nd Winner</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/ndacc-2nd-winner.jpg" data-cert-title="SYNAPSE / NDACC 2026 Data Analyst Case — 2nd Winner (Universitas Lamappapoleonro)">
-          <img src="assets/cv/certs/ndacc-2nd-winner.jpg" alt="SYNAPSE / NDACC 2026 2nd Winner certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/ndacc-2nd-winner.webp" data-cert-title="SYNAPSE / NDACC 2026 Data Analyst Case, 2nd Winner (Universitas Lamappapoleonro)">
+          <img src="assets/cv/certs/thumbs/ndacc-2nd-winner.webp" alt="SYNAPSE / NDACC 2026 2nd Winner certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">SYNAPSE / NDACC 2026, 2nd Winner</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/joints-finalist.jpg" data-cert-title="JOINTS 2026 Data Science — National Finalist (UGM)">
-          <img src="assets/cv/certs/joints-finalist.jpg" alt="JOINTS 2026 UGM Finalist certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/joints-finalist.webp" data-cert-title="JOINTS 2026 Data Science / National Finalist (UGM)">
+          <img src="assets/cv/certs/thumbs/joints-finalist.webp" alt="JOINTS 2026 UGM Finalist certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">JOINTS 2026 (UGM), Finalist</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/datathon-semifinalist.jpg" data-cert-title="Datathon 2026 — National Semifinalist (UI)">
-          <img src="assets/cv/certs/datathon-semifinalist.jpg" alt="Datathon 2026 UI Semifinalist certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/datathon-semifinalist.webp" data-cert-title="Datathon 2026 / National Semifinalist (UI)">
+          <img src="assets/cv/certs/thumbs/datathon-semifinalist.webp" alt="Datathon 2026 UI Semifinalist certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">Datathon 2026 (UI), Semifinalist</span>
         </button>
 
-        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/lktin-finalist.jpg" data-cert-title="LKTIN VIII Scientific Writing — National Finalist (Universitas Riau)">
-          <img src="assets/cv/certs/lktin-finalist.jpg" alt="LKTIN VIII Scientific Writing Finalist certificate" loading="lazy">
+        <button class="cert-card" type="button" data-cert-src="assets/cv/certs/lktin-finalist.webp" data-cert-title="LKTIN VIII Scientific Writing / National Finalist (Universitas Riau)">
+          <img src="assets/cv/certs/thumbs/lktin-finalist.webp" alt="LKTIN VIII Scientific Writing Finalist certificate" width="360" height="254" loading="lazy">
           <span class="cert-cap">LKTIN VIII (UNRI), Finalist</span>
         </button>
       </div>

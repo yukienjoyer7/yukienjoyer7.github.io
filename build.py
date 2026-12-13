@@ -14,8 +14,10 @@ PROJECTS_INDEX = ROOT / "projects.html"
 FONTS_LINK = (
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     '  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-    '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">'
+    '  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">'
 )
+
+PREPAINT_SCRIPT = '<script>(function(){try{if(localStorage.getItem("dion-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dion-petals")==="off")document.documentElement.setAttribute("data-petals","off")}catch(_){}})();</script>'
 
 
 def parse_frontmatter(text):
@@ -171,7 +173,7 @@ def render_markdown(md):
     return "\n\n".join(out)
 
 
-def render_stack(stack_str):
+def render_stack(stack_str, prefix=""):
     if not stack_str:
         return ""
     items = []
@@ -182,7 +184,7 @@ def render_stack(stack_str):
         if ":" in raw:
             name, icon = raw.split(":", 1)
             icon_html = (
-                f'<img class="stack-icon" src="https://cdn.simpleicons.org/{icon.strip()}/9c3b7a" '
+                f'<img class="stack-icon" src="{prefix}assets/icons/{icon.strip()}.svg" '
                 f'alt="" width="13" height="13">'
             )
             items.append(f"<li>{icon_html}{html.escape(name.strip())}</li>")
@@ -220,7 +222,7 @@ def build_post_html(post, prev_post, next_post):
         )
 
     q_html = f'\n      <p class="project-q">{render_inline(question)}</p>' if question else ""
-    stack_html = render_stack(meta.get("stack", ""))
+    stack_html = render_stack(meta.get("stack", ""), prefix="../../")
 
     if prev_post:
         pm = prev_post["meta"]
@@ -244,7 +246,8 @@ def build_post_html(post, prev_post, next_post):
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
   {FONTS_LINK}
   <link rel="stylesheet" href="../../style.css">
-  <script src="../../theme.js"></script>
+  {PREPAINT_SCRIPT}
+  <script src="../../theme.js" defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -336,7 +339,8 @@ def build_index_html(posts):
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   {FONTS_LINK}
   <link rel="stylesheet" href="style.css">
-  <script src="theme.js"></script>
+  {PREPAINT_SCRIPT}
+  <script src="theme.js" defer></script>
 </head>
 <body>
   <div class="wrap">

@@ -7,7 +7,7 @@ meta: LLM & Robotics Engineering, Team Lead & LLM Engineer, 2026
 index_meta: LLM & Robotics, Team Lead, 2026
 question: Can a campus social robot answer spoken questions end to end, quickly and grounded in university facts?
 summary: End-to-end spoken QA pipeline grounded in university facts on Universitas Brawijaya's social robot.
-thumb: assets/projects/brone-talk.jpg
+thumb: assets/projects/brone-talk.webp
 thumb_alt: BRONE Talk campus social robot
 repo: https://github.com/yukienjoyer7/brone_talk
 stack: Python:python, DeepSeek:deepseek, llama.cpp, MQTT:mqtt

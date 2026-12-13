@@ -7,7 +7,7 @@ meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentat
 index_meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation)
 question: When commodity booms send extra mining revenue to Indonesian districts, does it reach the poor or sit in unspent reserves?
 summary: 2SLS and Monte Carlo analysis of mining revenue sharing, unspent reserves, and poverty across 514 Indonesian districts.
-thumb: assets/projects/poisson-so.jpg
+thumb: assets/projects/poisson-so.webp
 thumb_alt: Tambangnya atau Uangnya? POISSON 2026 paper preview
 stack: Python:python, 2SLS / IV, Monte Carlo, BPS & DJPK Data
 index_stack: Python:python, 2SLS / IV, Monte Carlo

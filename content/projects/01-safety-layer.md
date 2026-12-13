@@ -7,7 +7,7 @@ meta: Medical Multimodal AI, GEMASTIK XIX Scientific Paper Finalist
 index_meta: Medical Multimodal AI, GEMASTIK XIX Finalist
 question: Can a radiology VLM know which expert model to call, and when to call none at all?
 summary: Teaching a radiology VLM which expert model to call, and when to abstain on mismatched queries.
-thumb: assets/projects/safety-layer.jpg
+thumb: assets/projects/safety-layer.webp
 thumb_alt: Calibrated Safety Layer for Radiology VLMs paper preview
 stack: Python:python, PyTorch:pytorch, BioMedCLIP
 ---

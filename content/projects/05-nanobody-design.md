@@ -7,7 +7,7 @@ meta: Computational Biology, iGEM Brawijaya 2026, Dry Lab
 index_meta: Computational Biology, iGEM Brawijaya 2026
 question: Can engineered bacterial cells displaying de novo-designed nanobodies turn target recognition into an accessible, modular agglutination assay?
 summary: Modular nanobody-display agglutination platform against *E. faecalis*, screening ~70,000 de novo designs plus the CATCHERs Generator app.
-thumb: assets/projects/nanobody-design.jpg
+thumb: assets/projects/nanobody-design.webp
 thumb_alt: CATCHERs RFdiffusion nanobody backbone denoising visualization
 repo: https://2026.igem.wiki/ubrawijaya-indonesia/
 repo_label: igem wiki ↗

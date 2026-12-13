@@ -7,7 +7,7 @@ meta: Computational Biology, iGEM Brawijaya 2026
 index_meta: Computational Biology, iGEM Brawijaya 2026
 question: How well do 16S rRNA gut microbiome ML classifiers actually generalize to unseen cohorts around the world?
 summary: Benchmarking 8 ML classifiers across 12 cohorts (980 samples, 7 countries) under strict leave-one-cohort-out validation.
-thumb: assets/projects/masld-cohort.jpg
+thumb: assets/projects/masld-cohort.webp
 thumb_alt: Gut Microbiome-Based Prediction of MASLD research paper preview
 repo: https://github.com/yukienjoyer7/masld-cohort-analysis-ml
 stack: Python:python, PyTorch:pytorch, scikit-learn:scikitlearn, QIIME 2 / DADA2

@@ -7,7 +7,7 @@ meta: Medical Imaging AI, ICIIBMS 2026 IEEE Conference Paper
 index_meta: Medical Imaging AI, ICIIBMS 2026 IEEE Paper
 question: How much does Dice, the metric every paper reports, tell us about the ejection fraction clinicians act on?
 summary: Why high Dice scores still miss clinically significant ejection fraction errors across 10,524 patients.
-thumb: assets/projects/sign-blindness.jpg
+thumb: assets/projects/sign-blindness.webp
 thumb_alt: Sign Blindness in Automated Echocardiography paper preview
 repo: https://github.com/yukienjoyer7/sign-blindness-reproducibility
 stack: Python:python, PyTorch:pytorch, U-Net, CAMUS, EchoNet-Dynamic
