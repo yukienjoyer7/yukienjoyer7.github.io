@@ -10,7 +10,7 @@ summary: End-to-end spoken QA pipeline grounded in university facts on Universit
 thumb: assets/projects/brone-talk.jpg
 thumb_alt: BRONE Talk campus social robot
 repo: https://github.com/yukienjoyer7/brone_talk
-stack: Python:python, DeepSeek, llama.cpp, MQTT:eclipse-mosquitto
+stack: Python:python, DeepSeek:deepseek, llama.cpp, MQTT:mqtt
 ---
 
 **Role:** Team Lead and LLM Engineer (Universitas Brawijaya). Coordinated the STT, TTS, and RAG workstreams behind fixed interfaces and built the DeepSeek response layer with hybrid retrieval, chunk similarity gating, and grounding checks.
