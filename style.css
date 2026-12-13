@@ -303,6 +303,37 @@ a[href] {
   outline-offset: 2px;
 }
 
+/* Plain-story intro header */
+.intro-head {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin: 0.5rem 0 1.65rem;
+}
+
+.intro-head h1 {
+  margin-bottom: 0.15rem;
+}
+
+.intro-sub {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.story p {
+  margin-bottom: 1.05rem;
+}
+
+@media (max-width: 500px) {
+  .intro-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
 /* Literary VN dialogue box (double-hairline frame) */
 .vn-box {
   position: relative;
