@@ -3,8 +3,8 @@ num: 07
 slug: poisson-so
 title: The Mining or the Money? Tracing DBH SDA to Poverty Gaps
 short_title: POISSON 2026
-meta: Causal Inference & Econometrics, POISSON 2026 Statistics Olympiad
-index_meta: Causal Inference & Econometrics, POISSON 2026
+meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation, STIS)
+index_meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation)
 question: When commodity booms send extra mining revenue to Indonesian districts, does it reach the poor or sit in unspent reserves?
 summary: 2SLS and Monte Carlo analysis of mining revenue sharing, unspent reserves, and poverty across 514 Indonesian districts.
 thumb: assets/projects/poisson-so.jpg
