@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} / {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=page.title) }}{% endblock description %}
+{% block footer_route %}projects / {{ page.slug }}{% endblock footer_route %}
+
+{% block content %}
+<p class="back-link"><a href="/projects/">&larr; back to projects</a></p>
+<p class="scene-label">{{ page.extra.num }} / {{ page.extra.meta }}, {{ page.reading_time }} min read</p>
+<h1>{{ page.title }}</h1>
+{% if page.extra.question %}
+<p class="project-q">{{ page.extra.question }}</p>
+{% endif %}
+
+{% if page.extra.repo %}
+<div class="actions">
+  <a href="{{ page.extra.repo | safe }}" target="_blank" rel="noopener">[{{ page.extra.repo_label | default(value="github repo ↗") }}]</a>
+</div>
+{% endif %}
+
+{% if page.extra.stack %}
+<ul class="stack-list">
+  {% for item in page.extra.stack %}
+  <li>{% if item.icon %}<img class="stack-icon" src="/assets/icons/{{ item.icon }}.svg" alt="" width="13" height="13">{% endif %}{{ item.name }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if page.extra.thumb %}
+<figure class="post-figure">
+  <img src="/{{ page.extra.thumb }}" alt="{{ page.extra.thumb_alt | default(value=page.title) }}">
+</figure>
+{% endif %}
+
+{% if page.toc | length >= 3 %}
+<nav class="post-toc" aria-label="Contents">
+  <div class="post-toc-label">Contents</div>
+  <ol>
+    {% for h in page.toc %}
+    <li><a href="{{ h.permalink | safe }}">{{ h.title }}</a></li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
+
+<div class="post-body">
+  {{ page.content | safe }}
+</div>
+
+<nav class="post-nav" aria-label="Project navigation">
+  {% if page.higher %}
+  <a href="{{ page.higher.permalink | safe }}">&larr; prev: {{ page.higher.extra.short_title | default(value=page.higher.title) }}</a>
+  {% else %}
+  <a href="/projects/">&larr; all projects</a>
+  {% endif %}
+
+  {% if page.lower %}
+  <a href="{{ page.lower.permalink | safe }}">next: {{ page.lower.extra.short_title | default(value=page.lower.title) }} &rarr;</a>
+  {% else %}
+  <a href="/projects/">all projects &rarr;</a>
+  {% endif %}
+</nav>
+{% endblock content %}

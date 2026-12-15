@@ -1,17 +1,20 @@
----
-num: 04
-slug: brone-talk
-title: BRONE Talk
-short_title: BRONE Talk
-meta: LLM & Robotics Engineering, Team Lead & LLM Engineer, 2026
-index_meta: LLM & Robotics, Team Lead, 2026
-question: Can a campus social robot answer spoken questions end to end, quickly and grounded in university facts?
-summary: End-to-end spoken QA pipeline grounded in university facts on Universitas Brawijaya's social robot.
-thumb: assets/projects/brone-talk.webp
-thumb_alt: BRONE Talk campus social robot
-repo: https://github.com/yukienjoyer7/brone_talk
-stack: Python:python, DeepSeek:deepseek, llama.cpp, MQTT:mqtt
----
++++
+title = "BRONE Talk"
+slug = "brone-talk"
+description = "End-to-end spoken QA pipeline grounded in university facts on Universitas Brawijaya's social robot."
+weight = 4
+
+[extra]
+num = "04"
+short_title = "BRONE Talk"
+meta = "LLM & Robotics Engineering, Team Lead & LLM Engineer, 2026"
+index_meta = "LLM & Robotics, Team Lead, 2026"
+question = "Can a campus social robot answer spoken questions end to end, quickly and grounded in university facts?"
+thumb = "assets/projects/brone-talk.webp"
+thumb_alt = "BRONE Talk campus social robot"
+repo = "https://github.com/yukienjoyer7/brone_talk"
+stack = [{ name = "Python", icon = "python" }, { name = "DeepSeek", icon = "deepseek" }, { name = "llama.cpp" }, { name = "MQTT", icon = "mqtt" }]
++++
 
 **Role:** Team Lead and LLM Engineer (Universitas Brawijaya). Coordinated the STT, TTS, and RAG workstreams behind fixed interfaces and built the DeepSeek response layer with hybrid retrieval, chunk similarity gating, and grounding checks.
 
@@ -25,7 +28,7 @@ Early iterations without wake-word gating triggered constantly on ambient conver
 
 The stack runs in production as a user systemd unit (`brone-talk.service`) on an **Intel NUC i7-1260P (30 GB RAM)** alongside a local `llama.cpp` embedding server (`brone-v4-embed`, total footprint **~2.5 GB RAM**), publishing per-stage telemetry over **MQTT** to the robot's Jetson.
 
-> pipeline: "halo brone" (openWakeWord) -> 60s window -> STT (MAI / Whisper) -> layered QA (FAQ / hybrid RAG + DeepSeek) -> grounding check -> Piper D21 TTS -> speaker
+<div class="pipeline">"halo brone" (openWakeWord) -&gt; 60s window -&gt; STT (MAI / Whisper) -&gt; layered QA (FAQ / hybrid RAG + DeepSeek) -&gt; grounding check -&gt; Piper D21 TTS -&gt; speaker</div>
 
 - **Wake word & session window:** `openWakeWord` listens continuously for *"halo brone"* (STT stays off while sleeping). Once awake, the robot responds *"Ya?"* and opens a **60-second conversation window** so follow-up questions work naturally without repeating the wake phrase, including single-turn follow-up context (e.g., *"kalau FT?"*).
 - **Hybrid STT & hardware fallback:** Cloud **MAI-Transcribe-2** with automatic local **faster-whisper small** fallback, plus wireless mic falling back to a **reSpeaker XVF3800** array and USB CS202 speaker.

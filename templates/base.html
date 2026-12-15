@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Zen+Maru+Gothic:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/style.css">
+  <script>(function(){try{if(localStorage.getItem("dion-theme")==="dark")document.documentElement.setAttribute("data-theme","dark");if(localStorage.getItem("dion-petals")==="off")document.documentElement.setAttribute("data-petals","off")}catch(_){}})();</script>
+  <script src="/theme.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <nav aria-label="Main navigation">
+        {% set path = current_path | default(value="/") %}
+        <ul class="nav">
+          <li><a href="/"{% if path == "/" %} aria-current="page"{% endif %}>index</a></li>
+          <li><a href="/cv/"{% if path is starting_with(pat="/cv") %} aria-current="page"{% endif %}>cv</a></li>
+          <li><a href="/projects/"{% if path is starting_with(pat="/projects") %} aria-current="page"{% endif %}>projects</a></li>
+        </ul>
+      </nav>
+      <div class="top-controls">
+        <button id="petals-toggle" class="theme-btn" type="button">[petals: on]</button>
+        <button id="theme-toggle" class="theme-btn" type="button">[dark]</button>
+      </div>
+    </header>
+
+    <main>
+      {% block content %}{% endblock content %}
+    </main>
+
+    <footer>
+      <span>{{ config.extra.author }}</span>
+      <span>{% block footer_route %}{% endblock footer_route %}</span>
+    </footer>
+  </div>
+  {% block extra_body %}{% endblock extra_body %}
+</body>
+</html>

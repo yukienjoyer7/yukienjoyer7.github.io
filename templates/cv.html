@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}CV / {{ config.title }}{% endblock title %}
+{% block description %}Visual Curriculum Vitae of Dionisius Seraf Saputra: education, research, experience, skills, and awards.{% endblock description %}
+{% block footer_route %}chapter I / cv{% endblock footer_route %}
+
+{% block content %}
+<p class="scene-label">Chapter I / Curriculum Vitae</p>
+<h1>Dionisius Seraf Saputra</h1>
+<p class="mono muted">
+  <a href="mailto:{{ config.extra.email }}">{{ config.extra.email }}</a>,
+  <a href="{{ config.extra.github }}" target="_blank" rel="noopener">github</a>,
+  <a href="{{ config.extra.linkedin }}" target="_blank" rel="noopener">linkedin</a>
+</p>
+
+<div class="actions">
+  <a href="/assets/CV_Dionisius_Seraf_Saputra.pdf">[download ats pdf]</a>
+  <a href="javascript:window.print()">[print page]</a>
+</div>
+
+<h2>I. Experience &amp; Education</h2>
+<ol class="timeline">
+  <li class="tl-item">
+    <div class="tl-head">
+      <img class="tl-logo" src="/assets/cv/logos/komdigi.svg" alt="Komdigi logo" width="48" height="40">
+      <div class="tl-title-wrap">
+        <div class="tl-role">Data Scientist Intern</div>
+        <div class="tl-org">Ministry of Communication and Digital Affairs (Komdigi)</div>
+      </div>
+      <span class="tl-date">Sep. 2026 – Present</span>
+    </div>
+    <p class="tl-desc">
+      Designed a modular CCTV intelligence architecture for object detection, person-crop classification, and temporal video action recognition.
+    </p>
+    <ul class="tl-metrics">
+      <li>YOLO26s flag: 0.922 mAP50</li>
+      <li>MobileNetV4 smoking: 82.7% F1</li>
+      <li>MoViNet-A0 violence: 88.0% F1</li>
+    </ul>
+  </li>
+
+  <li class="tl-item">
+    <div class="tl-head">
+      <img class="tl-logo" src="/assets/cv/logos/bcc.png" alt="Basic Computing Community logo" width="48" height="40">
+      <div class="tl-title-wrap">
+        <div class="tl-role">Data Scientist</div>
+        <div class="tl-org">Basic Computing Community (BCC Filkom)</div>
+      </div>
+      <span class="tl-date">May 2026 – Present</span>
+    </div>
+    <p class="tl-desc">
+      Facilitate technical workshops and research-paper discussions; co-develop AI safety tooling (<a href="/projects/agentgate/">AgentGate</a>).
+    </p>
+  </li>
+
+  <li class="tl-item">
+    <div class="tl-head">
+      <img class="tl-logo" src="/assets/cv/logos/igem.png" alt="iGEM Brawijaya logo" width="48" height="40">
+      <div class="tl-title-wrap">
+        <div class="tl-role">Dry Lab Member (iGEM 2026)</div>
+        <div class="tl-org">SynBio Universitas Brawijaya</div>
+      </div>
+      <span class="tl-date">Apr. – Oct. 2026</span>
+    </div>
+    <p class="tl-desc">
+      Built a screening pipeline for ~70,000 AI-generated nanobody designs across 5 DBTL cycles (<a href="/projects/nanobody-design/">CATCHERs</a>), ran replicated all-atom GROMACS simulations, and processed 16S rRNA cohorts with QIIME 2/DADA2/SILVA (<a href="/projects/masld-cohort/">MASLD study</a>).
+    </p>
+  </li>
+
+  <li class="tl-item">
+    <div class="tl-head">
+      <img class="tl-logo" src="/assets/cv/logos/islab.png" alt="Intelligent Systems Laboratory logo" width="48" height="40">
+      <div class="tl-title-wrap">
+        <div class="tl-role">Research Assistant</div>
+        <div class="tl-org">Intelligent Systems Laboratory, Universitas Brawijaya</div>
+      </div>
+      <span class="tl-date">Aug. 2025 – Present</span>
+    </div>
+    <p class="tl-desc">
+      Collaborate with lecturers on biomedical AI, computer vision, NLP, and multimodal learning; fine-tuned BioBERT and CNN-BiLSTM on Revised JNLPBA; mentor probationary lab members.
+    </p>
+  </li>
+
+  <li class="tl-item">
+    <div class="tl-head">
+      <img class="tl-logo" src="/assets/cv/logos/ub.png" alt="Universitas Brawijaya logo" width="48" height="40">
+      <div class="tl-title-wrap">
+        <div class="tl-role">B.S. in Information Technology (Undergraduate)</div>
+        <div class="tl-org">Universitas Brawijaya, Malang</div>
+      </div>
+      <span class="tl-date">2024 – Present</span>
+    </div>
+    <ul class="tl-metrics">
+      <li>GPA 4.00 / 4.00</li>
+      <li>Semester 5</li>
+    </ul>
+  </li>
+</ol>
+
+<h2>II. Publication &amp; Selected Work</h2>
+<div class="pub-card">
+  <div class="pub-venue">ICIIBMS 2026, IEEE Conference Paper (Presenter)</div>
+  <p class="pub-title">
+    <a href="/projects/sign-blindness/">Sign Blindness and the Limits of Overlap Metrics for Ejection Fraction in Automated Echocardiography</a>
+  </p>
+  <p class="pub-authors">Nafis Naufal Rahman, <strong>Dionisius Seraf Saputra</strong>, and Novanto Yudistira</p>
+  <p class="pub-summary">
+    Across 10,524 patients (CAMUS &amp; EchoNet-Dynamic), Dice weakly predicted EF error (R&sup2; = 0.19); opposite-sign phase errors caused 2.03&times; larger EF errors, and 7.5% of best-Dice-quartile cases still exceeded 10 EF points.
+  </p>
+</div>
+
+<p class="muted cv-more-note">
+  Full write-ups for <a href="/projects/safety-layer/">Radiology VLM Safety Layer</a>,
+  <a href="/projects/tb-distillation/">Cross-Modal TB Distillation</a>,
+  <a href="/projects/brone-talk/">BRONE Talk</a>,
+  <a href="/projects/nanobody-design/">CATCHERs</a>,
+  <a href="/projects/masld-cohort/">MASLD Microbiome</a>,
+  <a href="/projects/poisson-so/">POISSON 2026</a>, and
+  <a href="/projects/agentgate/">AgentGate</a> live on <a href="/projects/">projects</a>.
+</p>
+
+<h2>III. Tech Stack</h2>
+<div class="skill-groups">
+  <div class="skill-group">
+    <div class="skill-label">Programming &amp; ML</div>
+    <ul class="stack-list">
+      <li><img class="stack-icon" src="/assets/icons/python.svg" alt="" width="13" height="13">Python</li>
+      <li><img class="stack-icon" src="/assets/icons/pytorch.svg" alt="" width="13" height="13">PyTorch</li>
+      <li><img class="stack-icon" src="/assets/icons/scikitlearn.svg" alt="" width="13" height="13">scikit-learn</li>
+      <li><img class="stack-icon" src="/assets/icons/pandas.svg" alt="" width="13" height="13">pandas</li>
+      <li><img class="stack-icon" src="/assets/icons/numpy.svg" alt="" width="13" height="13">NumPy</li>
+      <li><img class="stack-icon" src="/assets/icons/huggingface.svg" alt="" width="13" height="13">Transformers</li>
+    </ul>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-label">NLP &amp; AI Systems</div>
+    <ul class="stack-list">
+      <li>BioBERT</li>
+      <li>BioMedCLIP</li>
+      <li>LoRA</li>
+      <li>BM25 &amp; Embedding Retrieval</li>
+      <li>llama.cpp</li>
+    </ul>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-label">Computational Biology</div>
+    <ul class="stack-list">
+      <li>QIIME 2 / DADA2</li>
+      <li>GROMACS</li>
+      <li>RFdiffusion</li>
+      <li>ProteinMPNN</li>
+      <li>RFantibody</li>
+      <li>PyRosetta</li>
+    </ul>
+  </div>
+
+  <div class="skill-group">
+    <div class="skill-label">Engineering</div>
+    <ul class="stack-list">
+      <li><img class="stack-icon" src="/assets/icons/git.svg" alt="" width="13" height="13">Git</li>
+      <li><img class="stack-icon" src="/assets/icons/docker.svg" alt="" width="13" height="13">Docker</li>
+      <li><img class="stack-icon" src="/assets/icons/linux.svg" alt="" width="13" height="13">Linux</li>
+      <li><img class="stack-icon" src="/assets/icons/fastapi.svg" alt="" width="13" height="13">FastAPI</li>
+      <li><img class="stack-icon" src="/assets/icons/postgresql.svg" alt="" width="13" height="13">PostgreSQL</li>
+      <li><img class="stack-icon" src="/assets/icons/mqtt.svg" alt="" width="13" height="13">MQTT</li>
+    </ul>
+  </div>
+</div>
+
+<h2>IV. Honors &amp; Certificates</h2>
+<p class="muted cv-cert-hint">Click any certificate to inspect.</p>
+
+<div class="cert-grid">
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/gemastik-kti-finalist.webp" data-cert-title="GEMASTIK XIX / National Scientific Paper Finalist">
+    <img src="/assets/cv/certs/thumbs/gemastik-kti-finalist.webp" alt="GEMASTIK XIX Scientific Paper Finalist certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">GEMASTIK XIX, Scientific Paper Finalist</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/gemastik-dm-finalist.webp" data-cert-title="GEMASTIK XIX / National Data Mining Finalist">
+    <img src="/assets/cv/certs/thumbs/gemastik-dm-finalist.webp" alt="GEMASTIK XIX Data Mining Finalist certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">GEMASTIK XIX, Data Mining Finalist</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/compfest-double-certificate.webp" data-cert-title="COMPFEST 18 / Best Participant & Best Team, Data Science Academy (UI)">
+    <img src="/assets/cv/certs/thumbs/compfest-double-certificate.webp" alt="COMPFEST 18 Best Participant and Best Team certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">COMPFEST 18 (UI), Best Participant &amp; Team</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/minetoday-2nd-winner.webp" data-cert-title="MineToday Data Mining / 2nd Winner (IPB University)">
+    <img src="/assets/cv/certs/thumbs/minetoday-2nd-winner.webp" alt="MineToday IPB 2nd Winner certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">MineToday (IPB), 2nd Winner</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/itconvert-2nd-winner.webp" data-cert-title="IT Convert 2026 / 2nd Winner (Universitas Jember)">
+    <img src="/assets/cv/certs/thumbs/itconvert-2nd-winner.webp" alt="IT Convert 2026 2nd Winner certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">IT Convert 2026 (UNEJ), 2nd Winner</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/ndacc-2nd-winner.webp" data-cert-title="SYNAPSE / NDACC 2026 Data Analyst Case, 2nd Winner (Universitas Lamappapoleonro)">
+    <img src="/assets/cv/certs/thumbs/ndacc-2nd-winner.webp" alt="SYNAPSE / NDACC 2026 2nd Winner certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">SYNAPSE / NDACC 2026, 2nd Winner</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/joints-finalist.webp" data-cert-title="JOINTS 2026 Data Science / National Finalist (UGM)">
+    <img src="/assets/cv/certs/thumbs/joints-finalist.webp" alt="JOINTS 2026 UGM Finalist certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">JOINTS 2026 (UGM), Finalist</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/datathon-semifinalist.webp" data-cert-title="Datathon 2026 / National Semifinalist (UI)">
+    <img src="/assets/cv/certs/thumbs/datathon-semifinalist.webp" alt="Datathon 2026 UI Semifinalist certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">Datathon 2026 (UI), Semifinalist</span>
+  </button>
+
+  <button class="cert-card" type="button" data-cert-src="/assets/cv/certs/lktin-finalist.webp" data-cert-title="LKTIN VIII Scientific Writing / National Finalist (Universitas Riau)">
+    <img src="/assets/cv/certs/thumbs/lktin-finalist.webp" alt="LKTIN VIII Scientific Writing Finalist certificate" width="360" height="254" loading="lazy">
+    <span class="cert-cap">LKTIN VIII (UNRI), Finalist</span>
+  </button>
+</div>
+
+<ul class="other-awards">
+  <li>2nd Winner &amp; Best Presentation, POISSON Data Analysis Competition 2026 (Politeknik Statistika STIS)</li>
+  <li>Finalist, Dateraquest Machine Learning Competition (ITERA)</li>
+  <li>Finalist, Data Slayer 4.0 Machine Learning Competition (Telkom University)</li>
+  <li>Finalist, HackNusa 2026 (Telkom University &times; Kaspersky)</li>
+</ul>
+{% endblock content %}
+
+{% block extra_body %}
+<dialog id="cert-lightbox" class="lightbox" aria-label="Certificate preview">
+  <div class="lightbox-inner">
+    <div class="lightbox-bar">
+      <span id="lightbox-title" class="lightbox-title"></span>
+      <button id="lightbox-close" class="theme-btn" type="button">[close]</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </div>
+</dialog>
+{% endblock extra_body %}

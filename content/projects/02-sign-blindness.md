@@ -1,18 +1,21 @@
----
-num: 02
-slug: sign-blindness
-title: Sign Blindness in Automated Echocardiography
-short_title: Sign Blindness
-meta: Medical Imaging AI, ICIIBMS 2026 IEEE Conference Paper
-index_meta: Medical Imaging AI, ICIIBMS 2026 IEEE Paper
-question: How much does Dice, the metric every paper reports, tell us about the ejection fraction clinicians act on?
-summary: Why high Dice scores still miss clinically significant ejection fraction errors across 10,524 patients.
-thumb: assets/projects/sign-blindness.webp
-thumb_alt: Sign Blindness in Automated Echocardiography paper preview
-repo: https://github.com/yukienjoyer7/sign-blindness-reproducibility
-stack: Python:python, PyTorch:pytorch, U-Net, CAMUS, EchoNet-Dynamic
-index_stack: Python:python, PyTorch:pytorch, U-Net, CAMUS
----
++++
+title = "Sign Blindness in Automated Echocardiography"
+slug = "sign-blindness"
+description = "Why high Dice scores still miss clinically significant ejection fraction errors across 10,524 patients."
+weight = 2
+
+[extra]
+num = "02"
+short_title = "Sign Blindness"
+meta = "Medical Imaging AI, ICIIBMS 2026 IEEE Conference Paper"
+index_meta = "Medical Imaging AI, ICIIBMS 2026 IEEE Paper"
+question = "How much does Dice, the metric every paper reports, tell us about the ejection fraction clinicians act on?"
+thumb = "assets/projects/sign-blindness.webp"
+thumb_alt = "Sign Blindness in Automated Echocardiography paper preview"
+repo = "https://github.com/yukienjoyer7/sign-blindness-reproducibility"
+stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "U-Net" }, { name = "CAMUS" }, { name = "EchoNet-Dynamic" }]
+index_stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "U-Net" }, { name = "CAMUS" }]
++++
 
 **Role:** Second author (with Nafis Naufal Rahman and Novanto Yudistira, Universitas Brawijaya). Presented the paper at **ICIIBMS 2026**.
 
@@ -28,7 +31,7 @@ Why does Dice fail to warn us? Because **Dice is blind to the sign of a boundary
 
 When errors at end-diastole (ED) and end-systole (ES) have the *same* sign, they partially cancel in the EF ratio. When they have *opposite* signs (over-estimating one phase while under-estimating the other), they compound violently.
 
-> pipeline: 2D U-Net masks (CAMUS + EchoNet-Dynamic, n=10,524) -> Simpson's method of discs -> EF error vs. Dice + unbiased boundary-noise null model
+<div class="pipeline">2D U-Net masks (CAMUS + EchoNet-Dynamic, n=10,524) -> Simpson's method of discs -> EF error vs. Dice + unbiased boundary-noise null model</div>
 
 To test this cleanly across **10,524 patients** (CAMUS and EchoNet-Dynamic):
 

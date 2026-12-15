@@ -1,17 +1,20 @@
----
-num: 07
-slug: poisson-so
-title: The Mining or the Money? Tracing DBH SDA to Poverty Gaps
-short_title: POISSON 2026
-meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation, STIS)
-index_meta: Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation)
-question: When commodity booms send extra mining revenue to Indonesian districts, does it reach the poor or sit in unspent reserves?
-summary: 2SLS and Monte Carlo analysis of mining revenue sharing, unspent reserves, and poverty across 514 Indonesian districts.
-thumb: assets/projects/poisson-so.webp
-thumb_alt: Tambangnya atau Uangnya? POISSON 2026 paper preview
-stack: Python:python, 2SLS / IV, Monte Carlo, BPS & DJPK Data
-index_stack: Python:python, 2SLS / IV, Monte Carlo
----
++++
+title = "The Mining or the Money? Tracing DBH SDA to Poverty Gaps"
+slug = "poisson-so"
+description = "2SLS and Monte Carlo analysis of mining revenue sharing, unspent reserves, and poverty across 514 Indonesian districts."
+weight = 7
+
+[extra]
+num = "07"
+short_title = "POISSON 2026"
+meta = "Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation, STIS)"
+index_meta = "Causal Inference & Econometrics, POISSON 2026 (2nd Winner & Best Presentation)"
+question = "When commodity booms send extra mining revenue to Indonesian districts, does it reach the poor or sit in unspent reserves?"
+thumb = "assets/projects/poisson-so.webp"
+thumb_alt = "Tambangnya atau Uangnya? POISSON 2026 paper preview"
+stack = [{ name = "Python", icon = "python" }, { name = "2SLS / IV" }, { name = "Monte Carlo" }, { name = "BPS & DJPK Data" }]
+index_stack = [{ name = "Python", icon = "python" }, { name = "2SLS / IV" }, { name = "Monte Carlo" }]
++++
 
 **Original title:** *Tambangnya atau Uangnya? Pelacakan Aliran DBH Tambang hingga Celah Kemiskinan melalui 2SLS dan Simulasi Monte Carlo di 514 Kabupaten/Kota* (POISSON 2026 National Statistics Olympiad).
 
@@ -23,7 +26,7 @@ During the 2022–2023 commodity boom, extra Natural Resource Revenue Sharing (*
 
 ## II. Methodology: 2SLS + Monte Carlo Simulation
 
-> pipeline: 514 districts (BPS + DJPK) -> composite SDG welfare index -> 2SLS (statutory formula x world commodity prices) -> Monte Carlo transfer simulation
+<div class="pipeline">514 districts (BPS + DJPK) -> composite SDG welfare index -> 2SLS (statutory formula x world commodity prices) -> Monte Carlo transfer simulation</div>
 
 - **District panel (n = 514):** Harmonized official BPS socio-economic indicators and DJPK fiscal execution data across all 514 Indonesian kabupaten/kota (2018–2026) into a composite welfare index with peer-district comparisons.
 - **Causal identification (2SLS):** Because mining revenue and local governance are jointly endogenous, we estimated district fiscal and poverty responses via **Two-Stage Least Squares**, instrumenting DBH SDA windfalls with statutory sharing formulas interacted with exogenous world commodity prices (with multiple-testing corrections).

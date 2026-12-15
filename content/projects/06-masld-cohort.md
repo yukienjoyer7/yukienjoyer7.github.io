@@ -1,18 +1,21 @@
----
-num: 06
-slug: masld-cohort
-title: Gut Microbiome-Based Prediction of MASLD Across World Cohorts
-short_title: MASLD Microbiome
-meta: Computational Biology, iGEM Brawijaya 2026
-index_meta: Computational Biology, iGEM Brawijaya 2026
-question: How well do 16S rRNA gut microbiome ML classifiers actually generalize to unseen cohorts around the world?
-summary: Benchmarking 8 ML classifiers across 12 cohorts (980 samples, 7 countries) under strict leave-one-cohort-out validation.
-thumb: assets/projects/masld-cohort.webp
-thumb_alt: Gut Microbiome-Based Prediction of MASLD research paper preview
-repo: https://github.com/yukienjoyer7/masld-cohort-analysis-ml
-stack: Python:python, PyTorch:pytorch, scikit-learn:scikitlearn, QIIME 2 / DADA2
-index_stack: Python:python, PyTorch:pytorch, scikit-learn:scikitlearn, QIIME 2
----
++++
+title = "Gut Microbiome-Based Prediction of MASLD Across World Cohorts"
+slug = "masld-cohort"
+description = "Benchmarking 8 ML classifiers across 12 cohorts (980 samples, 7 countries) under strict leave-one-cohort-out validation."
+weight = 6
+
+[extra]
+num = "06"
+short_title = "MASLD Microbiome"
+meta = "Computational Biology, iGEM Brawijaya 2026"
+index_meta = "Computational Biology, iGEM Brawijaya 2026"
+question = "How well do 16S rRNA gut microbiome ML classifiers actually generalize to unseen cohorts around the world?"
+thumb = "assets/projects/masld-cohort.webp"
+thumb_alt = "Gut Microbiome-Based Prediction of MASLD research paper preview"
+repo = "https://github.com/yukienjoyer7/masld-cohort-analysis-ml"
+stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "scikit-learn", icon = "scikitlearn" }, { name = "QIIME 2 / DADA2" }]
+index_stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "scikit-learn", icon = "scikitlearn" }, { name = "QIIME 2" }]
++++
 
 **Role:** Second author (with Rizal Setya Perdana, Vincenzio Jocelino, Nafis Naufal Rahman, Rachmat Thirdi Maliki, and Syifa Mahdiyah Indrianto, Universitas Brawijaya).
 
@@ -24,7 +27,7 @@ Metabolic dysfunction-associated steatotic liver disease (**MASLD**, formerly NA
 
 ## II. Data & Uniform Reprocessing
 
-> pipeline: 12 world cohorts (SRA / ENA) -> identical QIIME 2 / DADA2 pipeline -> common V4 genus table (n=980) -> nested LOCO (8 classifiers) + meta-analysis
+<div class="pipeline">12 world cohorts (SRA / ENA) -> identical QIIME 2 / DADA2 pipeline -> common V4 genus table (n=980) -> nested LOCO (8 classifiers) + meta-analysis</div>
 
 - **Global dataset:** Screened NCBI SRA, ENA, Europe PMC, and Qiita under STORMS and TRIPOD+AI reporting guidelines, assembling **12 public adult cohorts** from **7 countries across 4 continents** (Thailand, China, Iran, Spain, Germany, the United States, and Egypt).
 - **Strict QC & confound removal:** Excluded disease-control arms (IBD, viral hepatitis, alcoholic liver disease, CKD) and instrument-confounded runs (e.g., Ion PGM runs in the German cohort where 55/131 cases vs 1/19 controls used an older sequencer). After QC, **980 samples** remained (**686 MASLD, 294 controls**) harmonized to a common **V4 genus-level** table.

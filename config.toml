@@ -1,0 +1,18 @@
+base_url = "https://yukienjoyer7.github.io"
+title = "Dionisius Seraf Saputra"
+description = "Applied AI Research, Computational Biology, and Machine Learning Engineering. CV and selected work of Dionisius Seraf Saputra."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = false
+external_links_target_blank = true
+lazy_async_image = true
+
+[extra]
+author = "Dionisius Seraf Saputra"
+email = "business.dionisius@gmail.com"
+github = "https://github.com/yukienjoyer7"
+linkedin = "https://linkedin.com/in/dionisius-seraf-saputra"

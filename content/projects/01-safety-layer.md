@@ -1,16 +1,19 @@
----
-num: 01
-slug: safety-layer
-title: Calibrated Safety Layer for Radiology VLMs
-short_title: Safety Layer
-meta: Medical Multimodal AI, GEMASTIK XIX Scientific Paper Finalist
-index_meta: Medical Multimodal AI, GEMASTIK XIX Finalist
-question: Can a radiology VLM know which expert model to call, and when to call none at all?
-summary: Teaching a radiology VLM which expert model to call, and when to abstain on mismatched queries.
-thumb: assets/projects/safety-layer.webp
-thumb_alt: Calibrated Safety Layer for Radiology VLMs paper preview
-stack: Python:python, PyTorch:pytorch, BioMedCLIP
----
++++
+title = "Calibrated Safety Layer for Radiology VLMs"
+slug = "safety-layer"
+description = "Teaching a radiology VLM which expert model to call, and when to abstain on mismatched queries."
+weight = 1
+
+[extra]
+num = "01"
+short_title = "Safety Layer"
+meta = "Medical Multimodal AI, GEMASTIK XIX Scientific Paper Finalist"
+index_meta = "Medical Multimodal AI, GEMASTIK XIX Finalist"
+question = "Can a radiology VLM know which expert model to call, and when to call none at all?"
+thumb = "assets/projects/safety-layer.webp"
+thumb_alt = "Calibrated Safety Layer for Radiology VLMs paper preview"
+stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "BioMedCLIP" }]
++++
 
 **Role:** Second author (with Nafis Naufal Rahman, Husein Sidharta Muhammad, and Novanto Yudistira, Universitas Brawijaya). I built the BioMedCLIP + MLP safety router and designed the in-distribution, held-out, paraphrase, and cross-modal mismatch evaluation suite.
 
@@ -30,7 +33,7 @@ On our 200-sample empirical audit of VILA-M3's baseline routing:
 
 Instead of asking a generative VLM to self-police its tool calls, we interposed a lightweight multimodal classifier **before** generation:
 
-> pipeline: image + query -> frozen BioMedCLIP -> 263K-param MLP -> temperature-scaled gate (tau) -> expert (BRATS / VISTA3D / CXR) or ABSTAIN
+<div class="pipeline">image + query -> frozen BioMedCLIP -> 263K-param MLP -> temperature-scaled gate (tau) -> expert (BRATS / VISTA3D / CXR) or ABSTAIN</div>
 
 - **Joint embeddings:** Frozen BioMedCLIP extracts both image and query representations, feeding a compact MLP (**263K parameters**, **23.7 ms** per query).
 - **Confidence-gated abstention:** Post-hoc temperature scaling calibrates the router's probabilities. If `max(p) >= tau`, the compatible expert is called and VILA-M3 synthesizes the result; if `max(p) < tau`, the system abstains from calling any expert and answers directly.

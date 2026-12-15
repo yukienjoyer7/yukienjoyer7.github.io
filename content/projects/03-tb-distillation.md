@@ -1,17 +1,20 @@
----
-num: 03
-slug: tb-distillation
-title: Cross-Modal Distillation for Drug-Resistant TB
-short_title: TB Distillation
-meta: Biomedical ML, GEMASTIK XIX Data Mining Finalist
-index_meta: Biomedical ML, GEMASTIK XIX Finalist
-question: Can a chest X-ray model learn what genomics knows about drug resistance, for clinics without sequencing?
-summary: Testing whether a chest X-ray model can learn genomic drug-resistance signals across 6,758 patients.
-thumb: assets/projects/tb-distillation.webp
-thumb_alt: Cross-Modal Distillation for Drug-Resistant TB paper preview
-repo: https://github.com/NafisNaufal/data-mining-gemastik-2026
-stack: Python:python, PyTorch:pytorch, RAD-DINO
----
++++
+title = "Cross-Modal Distillation for Drug-Resistant TB"
+slug = "tb-distillation"
+description = "Testing whether a chest X-ray model can learn genomic drug-resistance signals across 6,758 patients."
+weight = 3
+
+[extra]
+num = "03"
+short_title = "TB Distillation"
+meta = "Biomedical ML, GEMASTIK XIX Data Mining Finalist"
+index_meta = "Biomedical ML, GEMASTIK XIX Finalist"
+question = "Can a chest X-ray model learn what genomics knows about drug resistance, for clinics without sequencing?"
+thumb = "assets/projects/tb-distillation.webp"
+thumb_alt = "Cross-Modal Distillation for Drug-Resistant TB paper preview"
+repo = "https://github.com/NafisNaufal/data-mining-gemastik-2026"
+stack = [{ name = "Python", icon = "python" }, { name = "PyTorch", icon = "pytorch" }, { name = "RAD-DINO" }]
++++
 
 **Role:** First author (with Nafis Naufal Rahman, Ahmad Dzaki Hakim Fudhlurohman, and Rizal Setya Perdana, Universitas Brawijaya). I co-designed the teacher-student experiments, patient-grouped splits, 15-seed comparisons, and unimodal-teacher controls, and co-authored the 133-genome Indonesian lineage analysis.
 
@@ -23,7 +26,7 @@ Recent multimodal models combine chest X-rays with whole-genome sequencing (WGS)
 
 ## II. Experimental Design
 
-> pipeline: X-ray + genomics + clinical notes -> multimodal teacher -> knowledge distillation -> X-ray-only RAD-DINO student -> conformal triage
+<div class="pipeline">X-ray + genomics + clinical notes -> multimodal teacher -> knowledge distillation -> X-ray-only RAD-DINO student -> conformal triage</div>
 
 - **Cohort & splits:** **6,758 paired patients** from TB Portals with strict patient-grouped splits and **15-seed** comparisons.
 - **Honest controls:** Alongside a full multimodal teacher (X-ray + genomics + clinical notes), we trained an **image-only teacher** control to separate true cross-modal transfer from generic self-distillation ("dark knowledge") gains.

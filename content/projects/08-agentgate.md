@@ -1,17 +1,20 @@
----
-num: 08
-slug: agentgate
-title: AgentGate: AI Agent Safety Guardrails
-short_title: AgentGate
-meta: AI Safety Engineering, Basic Computing Community, 2026
-index_meta: AI Safety Engineering, BCC Filkom, 2026
-question: How do you let an autonomous LLM agent call real APIs and browsers without handing it unchecked execution?
-summary: Framework-agnostic Python guardrail runtime enforcing pre-execution policies, human approval, and audit trails.
-thumb_text: AgentGate
-repo: https://github.com/yukienjoyer7/agent-gate
-stack: Python:python, FastAPI:fastapi, PostgreSQL:postgresql, Ollama:ollama
-index_stack: Python:python, FastAPI:fastapi, PostgreSQL:postgresql
----
++++
+title = "AgentGate: AI Agent Safety Guardrails"
+slug = "agentgate"
+description = "Framework-agnostic Python guardrail runtime enforcing pre-execution policies, human approval, and audit trails."
+weight = 8
+
+[extra]
+num = "08"
+short_title = "AgentGate"
+meta = "AI Safety Engineering, Basic Computing Community, 2026"
+index_meta = "AI Safety Engineering, BCC Filkom, 2026"
+question = "How do you let an autonomous LLM agent call real APIs and browsers without handing it unchecked execution?"
+thumb_text = "AgentGate"
+repo = "https://github.com/yukienjoyer7/agent-gate"
+stack = [{ name = "Python", icon = "python" }, { name = "FastAPI", icon = "fastapi" }, { name = "PostgreSQL", icon = "postgresql" }, { name = "Ollama", icon = "ollama" }]
+index_stack = [{ name = "Python", icon = "python" }, { name = "FastAPI", icon = "fastapi" }, { name = "PostgreSQL", icon = "postgresql" }]
++++
 
 **Role:** Co-developer (Basic Computing Community, FILKOM Universitas Brawijaya). Co-developed the Python guardrail runtime integrating pre-execution policy enforcement, human-in-the-loop approval flows, and structured audit logging.
 
@@ -23,7 +26,7 @@ Autonomous agents are increasingly wired into real side-effecting tools: reading
 
 AgentGate sits between the LLM planner and every tool executor. The planner only *proposes* structured `ActionRequest` objects; AgentGate evaluates each request **before** execution and routes it to one of five explicit outcomes: **execute**, **block**, **ask a human**, **ask the user for missing/sensitive input**, or **redact first**.
 
-> pipeline: User prompt -> LLM planner -> ActionRequest -> Guardrail -> Decision router -> API / Browser executor -> ExecutionResult -> AuditEvent -> ActionTrace
+<div class="pipeline">User prompt -> LLM planner -> ActionRequest -> Guardrail -> Decision router -> API / Browser executor -> ExecutionResult -> AuditEvent -> ActionTrace</div>
 
 Every evaluated action — whether allowed, blocked, redacted, or approved by a human — produces an `AuditEvent` stitched into an end-to-end `ActionTrace`.
 

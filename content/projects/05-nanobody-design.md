@@ -1,19 +1,22 @@
----
-num: 05
-slug: nanobody-design
-title: CATCHERs: Computationally Assisted Target-specific Cell-based Host Engineered Recognitions
-short_title: CATCHERs
-meta: Computational Biology, iGEM Brawijaya 2026, Dry Lab
-index_meta: Computational Biology, iGEM Brawijaya 2026
-question: Can engineered bacterial cells displaying de novo-designed nanobodies turn target recognition into an accessible, modular agglutination assay?
-summary: Modular nanobody-display agglutination platform against *E. faecalis*, screening ~70,000 de novo designs plus the CATCHERs Generator app.
-thumb: assets/projects/nanobody-design.webp
-thumb_alt: CATCHERs RFdiffusion nanobody backbone denoising visualization
-repo: https://2026.igem.wiki/ubrawijaya-indonesia/
-repo_label: igem wiki ↗
-stack: Python:python, RFdiffusion, ProteinMPNN, GROMACS, PyRosetta
-index_stack: Python:python, RFdiffusion, ProteinMPNN, GROMACS
----
++++
+title = "CATCHERs: Computationally Assisted Target-specific Cell-based Host Engineered Recognitions"
+slug = "nanobody-design"
+description = "Modular nanobody-display agglutination platform against *E. faecalis*, screening ~70,000 de novo designs plus the CATCHERs Generator app."
+weight = 5
+
+[extra]
+num = "05"
+short_title = "CATCHERs"
+meta = "Computational Biology, iGEM Brawijaya 2026, Dry Lab"
+index_meta = "Computational Biology, iGEM Brawijaya 2026"
+question = "Can engineered bacterial cells displaying de novo-designed nanobodies turn target recognition into an accessible, modular agglutination assay?"
+thumb = "assets/projects/nanobody-design.webp"
+thumb_alt = "CATCHERs RFdiffusion nanobody backbone denoising visualization"
+repo = "https://2026.igem.wiki/ubrawijaya-indonesia/"
+repo_label = "igem wiki \u2197"
+stack = [{ name = "Python", icon = "python" }, { name = "RFdiffusion" }, { name = "ProteinMPNN" }, { name = "GROMACS" }, { name = "PyRosetta" }]
+index_stack = [{ name = "Python", icon = "python" }, { name = "RFdiffusion" }, { name = "ProteinMPNN" }, { name = "GROMACS" }]
++++
 
 **Role:** Dry lab member (iGEM UBrawijaya 2026, SynBio Universitas Brawijaya). Built the Python screening pipeline for ~70,000 AI-generated nanobody designs, refined candidate selection across five DBTL cycles, ran replicated all-atom GROMACS simulations, and co-developed the **CATCHERs Generator** desktop application.
 
@@ -25,7 +28,7 @@ Our target organism was *Enterococcus faecalis* (surface proteins **Ace**, **Esp
 
 ## II. Pipeline & Five DBTL Cycles
 
-> pipeline: RFdiffusion -> ProteinMPNN -> RFantibody -> structural & hotspot filters -> PyRosetta -> 100 ns GROMACS MD -> CATCHERs Generator
+<div class="pipeline">RFdiffusion -> ProteinMPNN -> RFantibody -> structural & hotspot filters -> PyRosetta -> 100 ns GROMACS MD -> CATCHERs Generator</div>
 
 We screened approximately **70,000 AI-generated nanobody designs** across **five Design-Build-Test-Learn (DBTL) cycles**:
 
